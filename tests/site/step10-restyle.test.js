@@ -22,12 +22,14 @@ if (!html.includes('href="index.html"') || !html.match(/Home.*Tools.*PAYE calcul
 }
 console.log("  Breadcrumb has three items with correct structure");
 
-// 3. CSS contains the exact resting shadow string
-const restingShadow = "0 2px 6px rgba(13, 33, 55, 0.10), 0 22px 40px -14px rgba(13, 33, 55, 0.40)";
-if (!css.includes(restingShadow)) {
-    throw new Error("CSS missing exact resting shadow string");
+// 3. CSS contains no box-shadow other than "none"
+const boxShadowMatches = [...css.matchAll(/box-shadow\s*:\s*([^;]+);/gi)];
+for (const m of boxShadowMatches) {
+    if (m[1].trim().toLowerCase() !== "none") {
+        throw new Error(`CSS contains non-none box-shadow: ${m[0]}`);
+    }
 }
-console.log("  CSS contains exact resting shadow string");
+console.log("  CSS contains no box-shadow other than none");
 
 // 4. CSS has no position: sticky on .pc-form
 if (css.includes(".pc-form") && css.includes("position: sticky")) {
