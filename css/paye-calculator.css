@@ -447,13 +447,9 @@
 }
 
 .pc-working-card {
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--pc-line);
 }
 
 .pc-employer-card {
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--pc-line);
 }
 
 /* Tables */
@@ -712,8 +708,6 @@
 /* Help block */
 .pc-help-card {
     margin-top: 2.5rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--pc-line);
     text-align: left;
 }
 
@@ -793,10 +787,8 @@
 
 .pc-notes {
     margin-top: 0;
-    padding: 2rem 0 0;
-    border-top: 1px solid var(--pc-line);
+    padding: 1.75rem;
     max-width: none;
-    background: transparent;
 }
 
 .pc-notes h2 {
@@ -844,8 +836,6 @@
 /* FAQ */
 .pc-faq {
     margin-top: 0;
-    padding-top: 2rem;
-    border-top: 1px solid var(--pc-line);
 }
 
 .pc-faq h2 {
@@ -913,12 +903,7 @@
     color: var(--pc-body);
 }
 
-/* 400px+: 1.5rem panel padding */
-@media (min-width: 400px) {
-    .pc-input-card {
-        padding: 1.5rem;
-    }
-}
+
 
 /* 600px+: wider spacing and inline help actions */
 @media (min-width: 600px) {
@@ -1014,24 +999,18 @@
         grid-column: 1;
         grid-row: 1;
         align-self: start;
-        padding: 0;
-        border: 0;
     }
 
     [data-state="results"] .pc-employer-card {
         grid-column: 1;
         grid-row: 2;
         align-self: start;
-        padding-top: 1.5rem;
-        border-top: 1px solid var(--pc-line);
     }
 
     [data-state="results"] .pc-working-card {
         grid-column: 2;
         grid-row: 1 / 3;
         align-self: start;
-        padding: 0;
-        border: 0;
     }
 
     .pc-bottom-row {
