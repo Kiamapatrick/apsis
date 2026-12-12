@@ -12,10 +12,14 @@
     --pc-orange: #f58220;
     --pc-error: #b42318;
     --pc-radius: 4px;
+    --pc-card-border: #e3dfd6;
+    --pc-card-radius: 20px;
+    --pc-card-shadow-rest: 0 2px 6px rgba(13, 33, 55, 0.10), 0 22px 40px -14px rgba(13, 33, 55, 0.40);
+    --pc-card-shadow-rest-narrow: 0 2px 6px rgba(13, 33, 55, 0.10), 0 12px 24px -10px rgba(13, 33, 55, 0.30);
 
     margin-top: 76px; /* clears the fixed navbar */
     padding: 2rem 0 4rem;
-    background: #ffffff;
+    background: #f7f9fc;
     color: var(--pc-ink);
     font-size: 1rem;
     line-height: 1.6;
@@ -24,6 +28,19 @@
 .pc-wrap {
     width: 100%;
     padding-inline: 0.75rem;
+}
+
+@media (max-width: 640px) {
+    .pc-wrap {
+        padding-inline: 1rem;
+    }
+
+    .pc-card,
+    .pc-notes {
+        border-radius: 16px;
+        padding: 1.25rem;
+        box-shadow: var(--pc-card-shadow-rest-narrow);
+    }
 }
 
 /* Breadcrumb */
@@ -121,19 +138,15 @@
 
 /* Card classes: plain structure, only input panel has 1px border */
 .pc-card {
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    padding: 0;
-    box-shadow: none;
+    background: #fff;
+    border: 1px solid var(--pc-card-border);
+    border-radius: var(--pc-card-radius);
+    padding: 1.75rem;
+    box-shadow: var(--pc-card-shadow-rest);
 }
 
 .pc-input-card {
     width: 100%;
-    background: #ffffff;
-    border: 1px solid var(--pc-border);
-    border-radius: var(--pc-radius);
-    padding: 1.25rem;
 }
 
 [data-state="empty"] .pc-input-card {
@@ -1092,6 +1105,14 @@
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
+    }
+
+    .pc-card {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
     }
 
     .pc-payslip-card,

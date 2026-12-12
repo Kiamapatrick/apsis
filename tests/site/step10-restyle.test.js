@@ -22,14 +22,15 @@ if (!html.includes('href="index.html"') || !html.match(/Home.*Tools.*PAYE calcul
 }
 console.log("  Breadcrumb has three items with correct structure");
 
-// 3. CSS contains no box-shadow other than "none"
-const boxShadowMatches = [...css.matchAll(/box-shadow\s*:\s*([^;]+);/gi)];
-for (const m of boxShadowMatches) {
-    if (m[1].trim().toLowerCase() !== "none") {
-        throw new Error(`CSS contains non-none box-shadow: ${m[0]}`);
-    }
+// 3. CSS defines --pc-card-shadow-rest with exact value and .pc-card uses it
+const shadowRestValue = "0 2px 6px rgba(13, 33, 55, 0.10), 0 22px 40px -14px rgba(13, 33, 55, 0.40)";
+if (!css.includes("--pc-card-shadow-rest: " + shadowRestValue)) {
+    throw new Error("CSS missing --pc-card-shadow-rest with exact value");
 }
-console.log("  CSS contains no box-shadow other than none");
+if (!css.includes(".pc-card") || !css.match(/\.pc-card\s*\{[^}]*box-shadow\s*:\s*var\(--pc-card-shadow-rest\)/)) {
+    throw new Error(".pc-card does not use var(--pc-card-shadow-rest)");
+}
+console.log("  CSS defines --pc-card-shadow-rest and .pc-card uses it");
 
 // 4. CSS has no position: sticky on .pc-form
 if (css.includes(".pc-form") && css.includes("position: sticky")) {
