@@ -1,59 +1,55 @@
 /* APSIS PAYE calculator. Loads after style-v2.css and reuses its colour variables.
-   Everything is namespaced .pc* so no other page is affected.
-   Flat banking/service styling (replaces legacy shadow 0 2px 6px rgba(13, 33, 55, 0.10), 0 22px 40px -14px rgba(13, 33, 55, 0.40)). */
+   Everything is namespaced .pc* so no other page is affected. */
 
 .pc {
-    --pc-line: #d8dee6;
-    --pc-line-strong: #cbd5e1;
-    --pc-surface: #ffffff;
-    --pc-surface-alt: #f8fafc;
-    --pc-ink: var(--text-hero, #14202e);
+    --pc-line: #e2e6ec;
+    --pc-border: #d5dbe1;
+    --pc-ink: #14202e;
     --pc-body: #334155;
     --pc-muted: #475569;
-    --pc-navy: var(--navy, #0d2137);
-    --pc-navy-hover: var(--navy-mid, #1e3a56);
-    --pc-orange: var(--orange, #f58220);
+    --pc-navy: #0d2137;
+    --pc-navy-hover: #1e3a56;
+    --pc-orange: #f58220;
     --pc-error: #b42318;
-    --pc-radius: 6px;
-    --pc-radius-sm: 4px;
+    --pc-radius: 4px;
 
-    margin-top: 76px;               /* clears the fixed navbar, same as .hero */
+    margin-top: 76px; /* clears the fixed navbar */
     padding: 2rem 0 4rem;
     background: #ffffff;
     color: var(--pc-ink);
+    font-size: 1rem;
+    line-height: 1.6;
 }
 
 .pc-wrap {
     width: 100%;
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 0 1rem;
+    padding-inline: 0.75rem;
 }
 
-/* Breadcrumb - keep existing structure and styling */
+/* Breadcrumb */
 .pc-crumbs {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
-    margin-bottom: 1.5rem;
-    font-size: 0.875rem;
+    margin-bottom: 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
     color: var(--pc-muted);
 }
 
 .pc-crumbs a {
     color: var(--pc-ink);
     text-decoration: none;
-    transition: color 0.15s ease;
 }
 
 .pc-crumbs a:hover {
-    color: var(--pc-orange);
+    text-decoration: underline;
 }
 
 .pc-crumbs a:focus-visible {
     outline: 2px solid var(--pc-navy);
-    outline-offset: 3px;
+    outline-offset: 2px;
 }
 
 .pc-crumbs svg {
@@ -73,31 +69,29 @@
 
 /* Header */
 .pc-head {
-    padding-bottom: 1.5rem;
-    margin-bottom: 1.75rem;
-    border-bottom: 1px solid var(--pc-line);
+    margin-bottom: 2rem;
 }
 
 .pc-head h1 {
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.625rem;
     font-family: "Playfair Display", serif;
     font-weight: 600;
-    font-size: clamp(1.875rem, 3.6vw, 2.625rem);
+    font-size: clamp(2rem, 4vw, 2.75rem);
     line-height: 1.15;
-    color: var(--pc-navy);
+    color: var(--pc-ink);
     text-wrap: balance;
 }
 
 .pc-head p {
     margin: 0;
-    max-width: 42em;
+    max-width: 44em;
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.6;
     color: var(--pc-body);
     text-wrap: pretty;
 }
 
-/* Mobile-first layout: single column, inputs first, then payslip, working, employer cost */
+/* Main grid */
 .pc-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -110,80 +104,81 @@
     min-width: 0;
 }
 
+/* State: empty vs results */
+[data-state="empty"] .pc-output-stack {
+    display: none;
+}
+
+.pc-empty {
+    display: none !important;
+}
+
 .pc-output-stack {
     display: flex;
     flex-direction: column;
     gap: 2rem;
 }
 
-/* Section base: whitespace and dividers instead of heavy boxed cards */
+/* Card classes: plain structure, only input panel has 1px border */
 .pc-card {
     background: transparent;
     border: 0;
     border-radius: 0;
     padding: 0;
+    box-shadow: none;
 }
 
-/* Input panel: subtle surface to group interactive controls */
 .pc-input-card {
-    background: var(--pc-surface-alt);
-    border: 1px solid var(--pc-line-strong);
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid var(--pc-border);
     border-radius: var(--pc-radius);
     padding: 1.25rem;
 }
 
-/* Payslip sheet: clean document border, no shadow */
-.pc-payslip-card {
-    background: var(--pc-surface);
-    border: 1px solid var(--pc-line-strong);
-    border-radius: var(--pc-radius);
-    padding: 1.25rem;
+[data-state="empty"] .pc-input-card {
+    max-width: 560px;
+    margin-inline: auto;
 }
 
-/* Working & employer sections: separated cleanly with 1px top divider */
-.pc-working-card {
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--pc-line);
+[data-state="results"] .pc-input-card {
+    max-width: 100%;
+    margin-inline: auto;
 }
 
-.pc-employer-card {
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--pc-line);
+/* Form controls */
+.pc-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
 }
 
-/* Form */
-.pc-form label {
+.pc-form label,
+.pc-mode legend {
     display: block;
-    margin-bottom: 0.45rem;
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--pc-navy);
+    margin: 0 0 6px;
+    padding: 0;
+    float: none;
+    width: auto;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--pc-ink);
 }
 
-/* Mode switch: segmented control (>= 44px tap targets) */
 .pc-mode {
-    margin: 0 0 1.25rem;
+    margin: 0;
     padding: 0;
     border: 0;
 }
 
-.pc-mode legend {
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--pc-navy);
-    margin-bottom: 0.5rem;
-    padding: 0;
-    float: none;
-    width: auto;
-}
-
 .pc-mode-options {
     display: flex;
-    border: 1px solid var(--pc-navy);
-    border-radius: var(--pc-radius-sm);
+    height: 48px;
+    border: 1px solid var(--pc-border);
+    border-radius: var(--pc-radius);
     overflow: hidden;
-    background: #fff;
+    background: #ffffff;
 }
 
 .pc-mode-btn {
@@ -192,21 +187,23 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 48px;
-    padding: 0.625rem 0.75rem;
-    margin-bottom: 0 !important;
+    min-height: 46px;
+    height: 100%;
+    padding: 0 0.75rem;
+    margin: 0 !important;
     font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--pc-navy);
-    background: #fff;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--pc-ink);
+    background: #ffffff;
     border: 0;
     cursor: pointer;
     text-align: center;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
 }
 
 .pc-mode-btn:first-child {
-    border-right: 1px solid var(--pc-navy);
+    border-right: 1px solid var(--pc-border);
 }
 
 .pc-mode-btn input[type="radio"] {
@@ -219,34 +216,36 @@
 
 .pc-mode-btn:has(input:checked) {
     background: var(--pc-navy);
-    color: #fff;
+    color: #ffffff;
 }
 
 .pc-mode-options:has(input:focus-visible) {
-    outline: 3px solid var(--pc-navy);
+    outline: 2px solid var(--pc-navy);
     outline-offset: 2px;
 }
 
-/* Currency prefix + input wrapper */
+.pc-amount-group {
+    min-width: 0;
+}
+
+/* Money input with quiet inline KES prefix */
 .pc-money-input {
     display: flex;
-    align-items: stretch;
+    align-items: center;
     width: 100%;
-    min-height: 48px;
-    background: #fff;
-    border: 1px solid #94a3b8;
-    border-radius: var(--pc-radius-sm);
-    overflow: hidden;
+    height: 48px;
+    background: #ffffff;
+    border: 1px solid var(--pc-border);
+    border-radius: var(--pc-radius);
 }
 
 .pc-money-input:hover {
-    border-color: var(--pc-navy);
+    border-color: #9aa5b1;
 }
 
 .pc-money-input:focus-within {
-    border-color: var(--pc-navy);
-    outline: 3px solid var(--pc-navy);
-    outline-offset: 0;
+    outline: 2px solid var(--pc-navy);
+    outline-offset: 2px;
 }
 
 .pc-money-input:has(input[aria-invalid="true"]) {
@@ -260,13 +259,12 @@
 .pc-prefix {
     display: inline-flex;
     align-items: center;
-    padding: 0 0.75rem;
-    background: #eef2f6;
-    border-right: 1px solid var(--pc-line-strong);
-    color: var(--pc-navy);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    padding: 0 0.25rem 0 0.75rem;
+    background: transparent;
+    border: 0;
+    color: #64748b;
+    font-size: 1rem;
+    font-weight: 500;
     user-select: none;
     flex-shrink: 0;
 }
@@ -275,14 +273,14 @@
     flex: 1;
     width: 100%;
     min-width: 0;
-    min-height: 46px;
-    padding: 0.65rem 0.75rem;
+    height: 46px;
+    padding: 0 0.75rem 0 0.25rem;
     margin: 0;
     background: transparent;
     border: 0;
     color: var(--pc-ink);
     font-family: inherit;
-    font-size: 1.125rem;
+    font-size: 1rem;
     font-weight: 500;
     line-height: 1.4;
     font-variant-numeric: tabular-nums;
@@ -298,20 +296,10 @@
     font-weight: 400;
 }
 
-.pc-hint {
-    margin: 0.5rem 0 0;
-    font-size: 0.9375rem;
-    line-height: 1.55;
-    color: var(--pc-muted);
-    text-wrap: pretty;
-}
-
 .pc-error {
-    margin: 0.5rem 0 0;
-    padding-left: 0.65rem;
-    border-left: 3px solid var(--pc-error);
-    font-size: 0.9375rem;
-    font-weight: 600;
+    margin: 0.4rem 0 0;
+    font-size: 0.875rem;
+    font-weight: 500;
     line-height: 1.45;
     color: var(--pc-error);
 }
@@ -320,11 +308,17 @@
     display: none;
 }
 
-/* Other deductions expandable section */
+.pc-hint {
+    margin: 0.45rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--pc-muted);
+    text-wrap: pretty;
+}
+
+/* Other deductions disclosure */
 .pc-other-deductions {
-    margin-top: 1.25rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--pc-line);
+    margin: 0;
 }
 
 .pc-other-deductions summary {
@@ -332,16 +326,20 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    min-height: 44px;
-    padding: 0.25rem 0;
+    height: 48px;
+    padding: 0 0.85rem;
+    background: #ffffff;
+    border: 1px solid var(--pc-border);
+    border-radius: var(--pc-radius);
     cursor: pointer;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--pc-navy);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--pc-ink);
     list-style: none;
-    text-decoration: underline;
-    text-decoration-color: var(--pc-line-strong);
-    text-underline-offset: 4px;
+}
+
+.pc-other-deductions summary:hover {
+    border-color: #9aa5b1;
 }
 
 .pc-other-deductions summary::-webkit-details-marker {
@@ -350,18 +348,13 @@
 
 .pc-other-deductions summary::after {
     content: "";
-    width: 0.6rem;
-    height: 0.6rem;
-    border-right: 2px solid var(--pc-navy);
-    border-bottom: 2px solid var(--pc-navy);
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 1.75px solid var(--pc-ink);
+    border-bottom: 1.75px solid var(--pc-ink);
     transform: rotate(45deg);
     flex-shrink: 0;
-    margin-right: 0.25rem;
-    transition: transform 0.15s ease;
-}
-
-.pc-other-deductions[open] summary {
-    margin-bottom: 1rem;
+    margin-right: 0.15rem;
 }
 
 .pc-other-deductions[open] summary::after {
@@ -369,41 +362,54 @@
 }
 
 .pc-other-deductions summary:focus-visible {
-    outline: 3px solid var(--pc-navy);
+    outline: 2px solid var(--pc-navy);
     outline-offset: 2px;
-    border-radius: 2px;
+}
+
+.pc-other-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding-top: 1rem;
 }
 
 .pc-field-group {
-    margin-bottom: 1rem;
-}
-
-.pc-field-group label {
-    display: block;
-    margin-bottom: 0.35rem;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: var(--pc-ink);
-}
-
-.pc-form .pc-field-group .pc-money-input input {
-    font-size: 1rem;
-}
-
-.pc-extra-row td,
-.pc-extra-row th {
-    font-size: 0.9375rem;
-}
-
-.pc-empty {
     margin: 0;
-    padding: 2rem 0.5rem;
-    font-size: 1rem;
-    color: var(--pc-muted);
-    text-align: center;
+    min-width: 0;
 }
 
-/* Tables: payslip-style clean rows with thin dividers */
+.pc-other-body .pc-hint {
+    grid-column: 1 / -1;
+    margin-top: 0;
+}
+
+/* Results sections */
+.pc-payslip-card {
+    display: flex;
+    flex-direction: column;
+}
+
+#pcResult {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+#pcResult[hidden] {
+    display: none;
+}
+
+.pc-working-card {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--pc-line);
+}
+
+.pc-employer-card {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--pc-line);
+}
+
+/* Tables */
 .pc-table {
     width: 100%;
     border-collapse: collapse;
@@ -415,18 +421,18 @@
     text-align: left;
     font-family: "DM Sans", sans-serif;
     font-size: 1.25rem;
-    font-weight: 600;
-    line-height: 1.25;
-    color: var(--pc-navy);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--pc-ink);
     caption-side: top;
 }
 
 .pc-table th,
 .pc-table td {
-    padding: 0.75rem 0;
+    padding: 0.65rem 0;
     border-bottom: 1px solid var(--pc-line);
     text-align: left;
-    font-size: 1rem;
+    font-size: 0.9375rem;
     line-height: 1.45;
     font-weight: 400;
     vertical-align: baseline;
@@ -436,15 +442,15 @@
 .pc-table thead th {
     padding-top: 0;
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--pc-muted);
-    border-bottom: 1px solid var(--pc-line-strong);
+    border-bottom: 1px solid var(--pc-border);
 }
 
 .pc-table th[scope="row"] span {
     display: block;
-    margin-top: 0.15rem;
-    font-size: 0.875rem;
+    margin-top: 0.125rem;
+    font-size: 0.8125rem;
     color: var(--pc-muted);
 }
 
@@ -455,36 +461,31 @@
     font-variant-numeric: tabular-nums;
 }
 
-/* Payslip table & Net pay row */
-.pc-payslip-card .pc-table {
-    margin-bottom: 0;
+.pc-extra-row td,
+.pc-extra-row th {
+    font-size: 0.9375rem;
 }
 
-.pc-payslip-card .pc-payslip tbody tr:last-child th,
-.pc-payslip-card .pc-payslip tbody tr:last-child td {
+/* Payslip Net pay row: 18px medium, navy, 2px navy line above */
+.pc-payslip tbody tr:last-child th,
+.pc-payslip tbody tr:last-child td {
     border-bottom: none;
 }
 
 .pc-net-row {
-    background: var(--pc-navy);
-    color: #fff;
+    background: transparent;
 }
 
 .pc-net-row th,
 .pc-net-row td {
+    border-top: 2px solid var(--pc-navy);
     border-bottom: none;
-    border-top: none;
-    padding: 0.9rem 0.85rem;
+    padding: 0.85rem 0 0.5rem;
     font-family: "DM Sans", sans-serif;
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.25;
-    color: #fff;
-}
-
-.pc-net-row th {
     font-size: 1.125rem;
-    font-weight: 600;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--pc-navy);
 }
 
 /* Print button */
@@ -497,17 +498,15 @@
     align-items: center;
     justify-content: center;
     min-height: 44px;
-    width: 100%;
-    padding: 0.65rem 1.25rem;
+    padding: 0.625rem 1.25rem;
     background: var(--pc-navy);
-    color: #fff;
-    border: 1px solid var(--pc-navy);
-    border-radius: var(--pc-radius-sm);
+    color: #ffffff;
+    border: 0;
+    border-radius: var(--pc-radius);
     font-family: inherit;
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: 0.9375rem;
+    font-weight: 500;
     cursor: pointer;
-    transition: background-color 0.15s ease;
 }
 
 .pc-print-btn:hover {
@@ -515,11 +514,10 @@
 }
 
 .pc-print-btn:focus-visible {
-    outline: 3px solid var(--pc-navy);
+    outline: 2px solid var(--pc-navy);
     outline-offset: 2px;
 }
 
-/* The date line is for the printed copy only */
 .pc-print-date {
     display: none;
     margin-top: 1rem;
@@ -532,21 +530,20 @@
     margin: 0 0 0.4rem;
     font-family: "DM Sans", sans-serif;
     font-size: 1.25rem;
-    font-weight: 600;
-    line-height: 1.25;
-    color: var(--pc-navy);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--pc-ink);
 }
 
 .pc-working-card .pc-lead {
     margin: 0 0 1rem;
-    max-width: 42em;
-    font-size: 1rem;
-    line-height: 1.6;
-    color: var(--pc-body);
+    max-width: 44em;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--pc-muted);
     text-wrap: pretty;
 }
 
-/* Only the 4-column tax band table scrolls sideways inside its own container on narrow phones */
 .pc-table-scroll {
     width: 100%;
     max-width: 100%;
@@ -560,8 +557,8 @@
 
 .pc-bands th,
 .pc-bands td {
+    padding: 0.55rem 0.4rem;
     font-size: 0.9375rem;
-    padding: 0.65rem 0.4rem;
 }
 
 .pc-bands th:first-child,
@@ -576,7 +573,7 @@
 
 .pc-steps tr:first-child th,
 .pc-steps tr:first-child td {
-    border-top: 1px solid var(--pc-line-strong);
+    border-top: 1px solid var(--pc-line);
 }
 
 .pc-steps + .pc-table-scroll,
@@ -586,26 +583,28 @@
 
 .pc-strong th,
 .pc-strong td {
-    font-weight: 700 !important;
-    color: var(--pc-navy);
+    font-weight: 600 !important;
+    color: var(--pc-ink);
 }
 
 .pc-muted-row td {
     color: var(--pc-muted);
 }
 
-/* Employer cost section */
+/* Employer cost */
 .pc-employer-card summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
     min-height: 44px;
-    padding: 0.25rem 0;
+    padding: 0;
     cursor: pointer;
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--pc-navy);
+    font-family: "DM Sans", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--pc-ink);
     list-style: none;
 }
 
@@ -615,14 +614,13 @@
 
 .pc-employer-card summary::after {
     content: "";
-    width: 0.65rem;
-    height: 0.65rem;
-    border-right: 2px solid var(--pc-navy);
-    border-bottom: 2px solid var(--pc-navy);
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 1.75px solid var(--pc-ink);
+    border-bottom: 1.75px solid var(--pc-ink);
     transform: rotate(45deg);
     flex-shrink: 0;
-    margin-right: 0.25rem;
-    transition: transform 0.15s ease;
+    margin-right: 0.15rem;
 }
 
 .pc-employer-card[open] summary {
@@ -634,33 +632,31 @@
 }
 
 .pc-employer-card summary:focus-visible {
-    outline: 3px solid var(--pc-navy);
+    outline: 2px solid var(--pc-navy);
     outline-offset: 2px;
-    border-radius: 2px;
 }
 
 .pc-employer-table caption {
-    padding: 0 0 0.75rem;
+    padding: 0 0 0.5rem;
     font-family: "DM Sans", sans-serif;
-    font-size: 1.125rem;
-    font-weight: 600;
-    line-height: 1.25;
-    color: var(--pc-navy);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--pc-muted);
     caption-side: top;
 }
 
 .pc-employer-table tfoot th,
 .pc-employer-table tfoot td {
-    border-top: 2px solid var(--pc-navy);
-    border-bottom: 2px solid var(--pc-navy);
-    font-weight: 700;
-    color: var(--pc-navy);
+    border-top: 1px solid var(--pc-border);
+    border-bottom: 0;
+    font-weight: 600;
+    color: var(--pc-ink);
 }
 
-/* Help section */
+/* Help block */
 .pc-help-card {
     margin-top: 2.5rem;
-    padding: 2rem 0 0;
+    padding-top: 2rem;
     border-top: 1px solid var(--pc-line);
     text-align: left;
 }
@@ -668,17 +664,17 @@
 .pc-help-card h2 {
     margin: 0 0 0.5rem;
     font-family: "DM Sans", sans-serif;
-    font-size: 1.375rem;
-    font-weight: 600;
-    line-height: 1.25;
-    color: var(--pc-navy);
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--pc-ink);
 }
 
 .pc-help-card p {
     margin: 0 0 1.25rem;
-    max-width: 42em;
+    max-width: 44em;
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.6;
     color: var(--pc-body);
     text-wrap: pretty;
 }
@@ -686,7 +682,7 @@
 .pc-help-actions {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
+    align-items: flex-start;
     gap: 0.75rem;
 }
 
@@ -696,42 +692,38 @@
     min-height: 44px;
     align-items: center;
     justify-content: center;
-    padding: 0.65rem 1.25rem;
+    padding: 0.625rem 1.25rem;
     background: var(--pc-navy);
-    color: #fff;
-    font-size: 1rem;
-    font-weight: 600;
-    border-radius: var(--pc-radius-sm);
+    color: #ffffff;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    border-radius: var(--pc-radius);
     text-decoration: none;
-    transition: background-color 0.15s ease;
     box-shadow: none;
 }
 
 .pc-help-card .hero-btn-primary:hover {
     background: var(--pc-navy-hover);
-    color: #fff;
+    color: #ffffff;
 }
 
 .pc-help-card .hero-link {
     background: transparent;
-    color: var(--pc-navy);
-    font-weight: 600;
+    color: var(--pc-ink);
     border: 0;
-    border-bottom: 2px solid var(--pc-orange);
+    border-bottom: 1px solid var(--pc-orange);
     border-radius: 0;
-    padding: 0.65rem 0;
-    justify-content: flex-start;
-    align-self: flex-start;
+    padding: 0.5rem 0;
 }
 
 .pc-help-card .hero-link:hover {
-    color: var(--pc-navy-hover);
+    color: var(--pc-navy);
     border-bottom-color: var(--pc-navy);
 }
 
 .pc-help-card .hero-btn-primary:focus-visible,
 .pc-help-card .hero-link:focus-visible {
-    outline: 3px solid var(--pc-navy);
+    outline: 2px solid var(--pc-navy);
     outline-offset: 2px;
 }
 
@@ -743,11 +735,9 @@
     margin-top: 2.5rem;
 }
 
-/* Notes / Assumptions */
 .pc-notes {
     margin-top: 0;
     padding: 2rem 0 0;
-    border: 0;
     border-top: 1px solid var(--pc-line);
     max-width: none;
     background: transparent;
@@ -757,9 +747,9 @@
     margin: 0 0 1rem;
     font-family: "DM Sans", sans-serif;
     font-size: 1.25rem;
-    font-weight: 600;
-    line-height: 1.25;
-    color: var(--pc-navy);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--pc-ink);
 }
 
 .pc-notes ul {
@@ -768,36 +758,30 @@
 }
 
 .pc-notes li {
-    margin-bottom: 0.65rem;
+    margin-bottom: 0.6rem;
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.6;
     color: var(--pc-body);
     text-wrap: pretty;
 }
 
 .pc-source {
     margin: 0;
-    font-size: 0.9375rem;
-    line-height: 1.65;
+    font-size: 0.875rem;
+    line-height: 1.6;
     color: var(--pc-muted);
     text-wrap: pretty;
 }
 
 .pc-source a {
-    color: var(--pc-navy);
-    font-weight: 500;
+    color: var(--pc-ink);
     text-decoration: underline;
     text-decoration-color: var(--pc-orange);
     text-underline-offset: 3px;
-    transition: color 0.15s ease;
-}
-
-.pc-source a:hover {
-    color: var(--pc-navy-hover);
 }
 
 .pc-source a:focus-visible {
-    outline: 3px solid var(--pc-navy);
+    outline: 2px solid var(--pc-navy);
     outline-offset: 2px;
 }
 
@@ -812,14 +796,14 @@
     margin: 0 0 1rem;
     font-family: "DM Sans", sans-serif;
     font-size: 1.25rem;
-    font-weight: 600;
-    line-height: 1.25;
-    color: var(--pc-navy);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--pc-ink);
 }
 
 .pc-faq details {
     border-bottom: 1px solid var(--pc-line);
-    padding: 0.5rem 0;
+    padding: 0.35rem 0;
     background: transparent;
 }
 
@@ -833,12 +817,12 @@
     justify-content: space-between;
     gap: 0.75rem;
     min-height: 48px;
-    padding: 0.5rem 0;
+    padding: 0.45rem 0;
     cursor: pointer;
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.4;
-    color: var(--pc-navy);
+    color: var(--pc-ink);
     list-style: none;
 }
 
@@ -848,14 +832,13 @@
 
 .pc-faq summary::after {
     content: "";
-    width: 0.6rem;
-    height: 0.6rem;
-    border-right: 2px solid var(--pc-navy);
-    border-bottom: 2px solid var(--pc-navy);
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 1.75px solid var(--pc-ink);
+    border-bottom: 1.75px solid var(--pc-ink);
     transform: rotate(45deg);
     flex-shrink: 0;
-    margin-right: 0.25rem;
-    transition: transform 0.15s ease;
+    margin-right: 0.15rem;
 }
 
 .pc-faq details[open] summary::after {
@@ -863,60 +846,29 @@
 }
 
 .pc-faq summary:focus-visible {
-    outline: 3px solid var(--pc-navy);
+    outline: 2px solid var(--pc-navy);
     outline-offset: 2px;
-    border-radius: 2px;
 }
 
 .pc-faq details p {
     margin: 0 0 0.75rem;
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.6;
     color: var(--pc-body);
 }
 
-/* Tablet (640px+) */
-@media (min-width: 640px) {
+/* 600px+: 2x2 grid for other deductions when stacked */
+@media (min-width: 600px) {
     .pc {
         padding: 2.5rem 0 4.5rem;
     }
 
-    .pc-wrap {
-        padding: 0 1.5rem;
-    }
-
-    .pc-head {
-        padding-bottom: 1.75rem;
-        margin-bottom: 2rem;
-    }
-
-    .pc-head p {
-        font-size: 1.0625rem;
-    }
-
-    .pc-input-card,
-    .pc-payslip-card {
+    .pc-input-card {
         padding: 1.5rem;
     }
 
-    .pc-net-row th,
-    .pc-net-row td {
-        padding: 1rem 1.25rem;
-        font-size: 1.375rem;
-    }
-
-    .pc-net-row th {
-        font-size: 1.1875rem;
-    }
-
-    .pc-print-btn {
-        width: auto;
-    }
-
-    .pc-bands th,
-    .pc-bands td {
-        padding: 0.75rem 0.5rem;
-        font-size: 1rem;
+    .pc-other-body {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .pc-help-actions {
@@ -924,37 +876,184 @@
         align-items: center;
         gap: 1.5rem;
     }
-
-    .pc-help-card .hero-link {
-        align-self: center;
-    }
 }
 
-/* Desktop (900px+): two columns for bottom row & calculator */
+/* 900px+: Desktop layout */
 @media (min-width: 900px) {
-    .pc-grid {
-        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-        gap: 2.5rem 3rem;
+    [data-state="results"] .pc-input-card {
+        max-width: 960px;
+    }
+
+    /* Compact 1-row bar with 3 controls on the same baseline */
+    [data-state="results"] .pc-form {
+        display: grid;
+        grid-template-columns: minmax(220px, 250px) minmax(240px, 1fr) minmax(240px, 280px);
+        gap: 0 1.25rem;
         align-items: start;
     }
 
+    [data-state="results"] .pc-mode {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    [data-state="results"] .pc-amount-group {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    [data-state="results"] .pc-other-deductions {
+        display: contents;
+    }
+
+    [data-state="results"] .pc-other-deductions > summary {
+        grid-column: 3;
+        grid-row: 1;
+        margin-top: 26px; /* aligns with 20px label + 6px margin */
+    }
+
+    [data-state="results"] .pc-other-deductions::details-content {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    [data-state="results"] .pc-other-body {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1.25rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--pc-line);
+    }
+
+    /* Equal width and equal height two-column results */
+    .pc-output-stack {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2.25rem 2.5rem;
+        align-items: stretch;
+    }
+
+    .pc-payslip-card,
+    .pc-working-card {
+        padding-top: 0;
+        border-top: 0;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid var(--pc-line);
+    }
+
+    .pc-payslip-actions {
+        margin-top: auto;
+        padding-top: 1.25rem;
+    }
+
+    /* Full-width employer cost horizontal strip */
+    .pc-employer-card {
+        grid-column: 1 / -1;
+        padding-top: 0;
+        border-top: 0;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid var(--pc-line);
+    }
+
+    .pc-employer-table {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.75rem 1.25rem;
+        align-items: end;
+    }
+
+    .pc-employer-table caption {
+        grid-column: 1 / -1;
+        padding-bottom: 0.25rem;
+    }
+
+    .pc-employer-table tbody,
+    .pc-employer-table tfoot {
+        display: contents;
+    }
+
+    .pc-employer-table tr {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 0;
+        border: 0;
+    }
+
+    .pc-employer-table th,
+    .pc-employer-table td {
+        padding: 0;
+        border: 0;
+    }
+
+    .pc-employer-table th {
+        font-size: 0.875rem;
+        color: var(--pc-muted);
+    }
+
+    .pc-employer-table td.pc-num {
+        text-align: left !important;
+        padding-left: 0 !important;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--pc-ink);
+    }
+
+    .pc-employer-table tfoot tr {
+        padding-left: 1.25rem;
+        border-left: 1px solid var(--pc-line);
+    }
+
+    .pc-employer-table tfoot th {
+        font-weight: 600;
+        color: var(--pc-ink);
+    }
+
+    .pc-employer-table tfoot td.pc-num {
+        font-size: 1.0625rem;
+        font-weight: 600;
+        color: var(--pc-ink);
+    }
+
     .pc-bottom-row {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: 3rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2.5rem;
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .pc-crumbs a,
-    .pc-mode-btn,
-    .pc-other-deductions summary::after,
-    .pc-employer-card summary::after,
-    .pc-faq summary::after,
-    .pc-print-btn,
-    .pc-source a,
-    .pc-help-card .hero-btn-primary,
-    .pc-help-card .hero-link {
-        transition: none;
+@media (min-width: 1200px) {
+    [data-state="results"] .pc-input-card {
+        max-width: 1140px;
+    }
+}
+
+@media (min-width: 1400px) {
+    [data-state="results"] .pc-input-card {
+        max-width: 1320px;
+    }
+}
+
+/* Quiet state-change motion */
+@media (prefers-reduced-motion: no-preference) {
+    .pc-input-card {
+        transition: max-width 240ms ease-out;
+    }
+
+    [data-state="results"] .pc-output-stack {
+        animation: pcResultsIn 240ms ease-out;
+    }
+}
+
+@keyframes pcResultsIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
@@ -963,7 +1062,7 @@
     .pc {
         margin-top: 0;
         padding: 0;
-        background: #fff;
+        background: #ffffff;
     }
 
     .pc-wrap {
@@ -973,7 +1072,6 @@
 
     .pc-head {
         margin-bottom: 1.25rem;
-        padding-bottom: 1rem;
     }
 
     .pc-crumbs,
@@ -989,21 +1087,48 @@
         display: block;
     }
 
-    .pc-payslip-card {
-        border: 1px solid var(--pc-line-strong) !important;
-        padding: 1rem !important;
-        margin-bottom: 1.25rem;
+    .pc-payslip-card,
+    .pc-working-card,
+    .pc-employer-card {
+        border: 0 !important;
+        padding: 0 0 1rem !important;
+        margin-bottom: 1rem;
         break-inside: avoid;
         page-break-inside: avoid;
     }
 
-    .pc-working-card,
-    .pc-employer-card {
-        border-top: 1px solid var(--pc-line) !important;
-        padding-top: 1rem;
-        margin-bottom: 1rem;
-        break-inside: avoid;
-        page-break-inside: avoid;
+    .pc-employer-table {
+        display: table;
+        width: 100%;
+    }
+
+    .pc-employer-table tbody {
+        display: table-row-group;
+    }
+
+    .pc-employer-table tfoot {
+        display: table-footer-group;
+    }
+
+    .pc-employer-table tr {
+        display: table-row;
+    }
+
+    .pc-employer-table th,
+    .pc-employer-table td {
+        display: table-cell;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--pc-line);
+    }
+
+    .pc-employer-table td.pc-num {
+        text-align: right !important;
+        padding-left: 0.75rem !important;
+    }
+
+    .pc-employer-table tfoot tr {
+        padding-left: 0;
+        border-left: 0;
     }
 
     .pc-empty {
@@ -1012,13 +1137,6 @@
 
     #pcResult {
         display: block !important;
-    }
-
-    .pc-net-row {
-        background: var(--pc-navy) !important;
-        color: #fff !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
     }
 
     .pc-print-btn {

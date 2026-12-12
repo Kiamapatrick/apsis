@@ -179,8 +179,8 @@
         </div>
     </nav>
 
-    <main class="pc">
-        <div class="pc-wrap">
+    <main class="pc" data-state="empty">
+        <div class="pc-wrap container">
 
             <!-- Breadcrumb -->
             <nav class="pc-crumbs" aria-label="Breadcrumb">
@@ -218,46 +218,50 @@
                                 </label>
                             </div>
                         </fieldset>
-                        <label for="pcGross" id="pcGrossLabel">Monthly gross pay (KES)</label>
-                        <div class="pc-money-input">
-                            <span class="pc-prefix" aria-hidden="true">KES</span>
-                            <input id="pcGross" name="gross" type="text" inputmode="decimal" autocomplete="off"
-                                   placeholder="For example 85,000" aria-describedby="pcHint pcError">
+                        <div class="pc-amount-group">
+                            <label for="pcGross" id="pcGrossLabel">Monthly gross pay (KES)</label>
+                            <div class="pc-money-input">
+                                <span class="pc-prefix" aria-hidden="true">KES</span>
+                                <input id="pcGross" name="gross" type="text" inputmode="decimal" autocomplete="off"
+                                       placeholder="For example 85,000" aria-describedby="pcHint pcError">
+                            </div>
+                            <p class="pc-error" id="pcError" role="alert"></p>
+                            <p class="pc-hint" id="pcHint">Basic salary plus regular allowances, before any deductions. Results update as you type.</p>
+                            <p class="pc-hint" id="pcNetHint" hidden aria-live="polite"></p>
                         </div>
-                        <p class="pc-error" id="pcError" role="alert"></p>
-                        <p class="pc-hint" id="pcHint">Basic salary plus regular allowances, before any deductions. Results update as you type.</p>
-                        <p class="pc-hint" id="pcNetHint" hidden aria-live="polite"></p>
                         <details class="pc-other-deductions">
                             <summary>Other deductions and reliefs</summary>
-                            <div class="pc-field-group">
-                                <label for="pcExtraPension">Extra pension contributions (KES)</label>
-                                <div class="pc-money-input">
-                                    <span class="pc-prefix" aria-hidden="true">KES</span>
-                                    <input id="pcExtraPension" name="extraPension" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+                            <div class="pc-other-body">
+                                <div class="pc-field-group">
+                                    <label for="pcExtraPension">Extra pension contributions (KES)</label>
+                                    <div class="pc-money-input">
+                                        <span class="pc-prefix" aria-hidden="true">KES</span>
+                                        <input id="pcExtraPension" name="extraPension" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="pc-field-group">
-                                <label for="pcPrmf">Post-retirement medical fund (KES)</label>
-                                <div class="pc-money-input">
-                                    <span class="pc-prefix" aria-hidden="true">KES</span>
-                                    <input id="pcPrmf" name="prmf" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+                                <div class="pc-field-group">
+                                    <label for="pcPrmf">Post-retirement medical fund (KES)</label>
+                                    <div class="pc-money-input">
+                                        <span class="pc-prefix" aria-hidden="true">KES</span>
+                                        <input id="pcPrmf" name="prmf" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="pc-field-group">
-                                <label for="pcMortgage">Mortgage interest paid (KES)</label>
-                                <div class="pc-money-input">
-                                    <span class="pc-prefix" aria-hidden="true">KES</span>
-                                    <input id="pcMortgage" name="mortgageInterest" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+                                <div class="pc-field-group">
+                                    <label for="pcMortgage">Mortgage interest paid (KES)</label>
+                                    <div class="pc-money-input">
+                                        <span class="pc-prefix" aria-hidden="true">KES</span>
+                                        <input id="pcMortgage" name="mortgageInterest" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="pc-field-group">
-                                <label for="pcInsurance">Insurance premiums (KES)</label>
-                                <div class="pc-money-input">
-                                    <span class="pc-prefix" aria-hidden="true">KES</span>
-                                    <input id="pcInsurance" name="insurancePremium" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+                                <div class="pc-field-group">
+                                    <label for="pcInsurance">Insurance premiums (KES)</label>
+                                    <div class="pc-money-input">
+                                        <span class="pc-prefix" aria-hidden="true">KES</span>
+                                        <input id="pcInsurance" name="insurancePremium" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+                                    </div>
                                 </div>
+                                <p class="pc-hint">Life policies, and health or education policies that run at least 10 years. Mortgage interest and insurance premiums are paid outside payroll and do not reduce net pay.</p>
                             </div>
-                            <p class="pc-hint">Life policies, and health or education policies that run at least 10 years. Mortgage interest and insurance premiums are paid outside payroll and do not reduce net pay.</p>
                         </details>
                     </form>
                 </div>
@@ -322,7 +326,7 @@
                     </div>
 
                     <!-- Employer cost card -->
-                    <details class="pc-card pc-employer-card pc-employer-cost">
+                    <details class="pc-card pc-employer-card pc-employer-cost" open>
                         <summary>Cost to the employer</summary>
                         <table class="pc-table pc-employer-table">
                             <caption>Monthly employer cost (KES)</caption>

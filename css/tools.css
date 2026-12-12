@@ -2,53 +2,52 @@
    Everything is namespaced .tools* so no other page is affected. */
 
 .tools {
-    --tools-line: #d8dee6;
-    --tools-line-strong: #cbd5e1;
+    --tools-line: #e2e6ec;
+    --tools-border: #d5dbe1;
     --tools-surface: #ffffff;
-    --tools-surface-alt: #f8fafc;
-    --tools-ink: var(--text-hero, #14202e);
+    --tools-ink: #14202e;
     --tools-body: #334155;
     --tools-muted: #475569;
-    --tools-navy: var(--navy, #0d2137);
-    --tools-orange: var(--orange, #f58220);
-    --tools-radius: 6px;
+    --tools-navy: #0d2137;
+    --tools-orange: #f58220;
+    --tools-radius: 4px;
 
     margin-top: 76px;               /* clears the fixed navbar */
     padding: 2rem 0 4rem;
     background: #ffffff;
     color: var(--tools-ink);
+    font-size: 1rem;
+    line-height: 1.6;
 }
 
 .tools-wrap {
     width: 100%;
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 1rem;
+    padding-inline: 0.75rem;
 }
 
-/* Breadcrumb - keep existing structure and styling */
+/* Breadcrumb */
 .tools-crumbs {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 1.5rem;
-    font-size: 0.875rem;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
     color: var(--tools-muted);
 }
 
 .tools-crumbs a {
     color: var(--tools-ink);
     text-decoration: none;
-    transition: color 0.2s ease;
 }
 
 .tools-crumbs a:hover {
-    color: var(--tools-orange);
+    text-decoration: underline;
 }
 
 .tools-crumbs a:focus-visible {
     outline: 2px solid var(--tools-navy);
-    outline-offset: 3px;
+    outline-offset: 2px;
 }
 
 .tools-crumbs svg {
@@ -68,25 +67,25 @@
 /* Header */
 .tools-head {
     padding-bottom: 1.5rem;
-    margin-bottom: 1.75rem;
+    margin-bottom: 2rem;
     border-bottom: 1px solid var(--tools-line);
 }
 
 .tools-head h1 {
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.625rem;
     font-family: "Playfair Display", serif;
     font-weight: 600;
-    font-size: clamp(1.875rem, 3.6vw, 2.625rem);
+    font-size: clamp(2rem, 4vw, 2.75rem);
     line-height: 1.15;
-    color: var(--tools-navy);
+    color: var(--tools-ink);
     text-wrap: balance;
 }
 
 .tools-head p {
     margin: 0;
-    max-width: 40em;
+    max-width: 44em;
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.6;
     color: var(--tools-body);
     text-wrap: pretty;
 }
@@ -95,40 +94,37 @@
 .tools-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
+    gap: 1.25rem;
 }
 
-/* Tool entry: single large tap target, clean border, no heavy shadow */
+/* Tool entry: single large tap target, 1px neutral border, 4px radius */
 .tools-card {
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 1.25rem;
+    gap: 1rem;
     background: var(--tools-surface);
-    border: 1px solid var(--tools-line-strong);
+    border: 1px solid var(--tools-border);
     border-radius: var(--tools-radius);
     padding: 1.25rem;
     color: inherit;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .tools-card--secondary {
-    background: var(--tools-surface-alt);
+    background: #ffffff;
     border-color: var(--tools-line);
 }
 
 @media (hover: hover) {
     .tools-card:hover {
-        border-color: var(--tools-navy);
-        background: var(--tools-surface-alt);
+        border-color: #9aa5b1;
     }
 }
 
 .tools-card:has(.tools-card__link:focus-visible) {
-    outline: 3px solid var(--tools-navy);
+    outline: 2px solid var(--tools-navy);
     outline-offset: 2px;
-    border-color: var(--tools-navy);
 }
 
 .tools-card__body {
@@ -139,9 +135,9 @@
     margin: 0 0 0.5rem;
     font-family: "DM Sans", sans-serif;
     font-size: 1.25rem;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.3;
-    color: var(--tools-navy);
+    color: var(--tools-ink);
 }
 
 .tools-card__text {
@@ -158,24 +154,18 @@
     align-items: center;
     align-self: flex-start;
     min-height: 44px;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--tools-navy);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--tools-ink);
     text-decoration: underline;
     text-decoration-color: var(--tools-orange);
-    text-decoration-thickness: 2px;
+    text-decoration-thickness: 1.5px;
     text-underline-offset: 4px;
-    transition: color 0.15s ease;
-}
-
-.tools-card__link:hover {
-    color: var(--tools-navy);
 }
 
 .tools-card__link:focus-visible {
-    outline: 3px solid var(--tools-navy);
+    outline: 2px solid var(--tools-navy);
     outline-offset: 2px;
-    border-radius: 2px;
 }
 
 .tools-card__link::after {
@@ -187,22 +177,9 @@
 }
 
 /* Tablet and desktop */
-@media (min-width: 640px) {
+@media (min-width: 600px) {
     .tools {
         padding: 2.5rem 0 4.5rem;
-    }
-
-    .tools-wrap {
-        padding: 0 1.5rem;
-    }
-
-    .tools-head {
-        padding-bottom: 1.75rem;
-        margin-bottom: 2rem;
-    }
-
-    .tools-head p {
-        font-size: 1.0625rem;
     }
 
     .tools-card {
@@ -217,20 +194,12 @@
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .tools-crumbs a,
-    .tools-card,
-    .tools-card__link {
-        transition: none;
-    }
-}
-
 /* Print styles */
 @media print {
     .tools {
         margin-top: 0;
         padding: 0;
-        background: #fff;
+        background: #ffffff;
     }
 
     .tools-wrap {

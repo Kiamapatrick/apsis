@@ -152,6 +152,7 @@
   var fmtInt = new Intl.NumberFormat("en-KE", { maximumFractionDigits: 0 });
   function money(n) { return fmt.format(n); }
 
+  var mainEl = document.querySelector("main.pc");
   var input = document.getElementById("pcGross");
   var errorEl = document.getElementById("pcError");
   var emptyEl = document.getElementById("pcEmpty");
@@ -330,6 +331,7 @@
     var insuranceParsed = parseOptional(insuranceEl.value, "Insurance premiums");
 
     if (parsed.error) {
+      if (mainEl) mainEl.setAttribute("data-state", "empty");
       errorEl.textContent = parsed.error;
       input.setAttribute("aria-invalid", "true");
       emptyEl.hidden = true;
@@ -338,6 +340,7 @@
       return;
     }
     if (extraPensionParsed.error || prmfParsed.error || mortgageParsed.error || insuranceParsed.error) {
+      if (mainEl) mainEl.setAttribute("data-state", "empty");
       errorEl.textContent = extraPensionParsed.error || prmfParsed.error || mortgageParsed.error || insuranceParsed.error;
       input.setAttribute("aria-invalid", "true");
       emptyEl.hidden = true;
@@ -349,6 +352,7 @@
     input.removeAttribute("aria-invalid");
 
     if (parsed.empty) {
+      if (mainEl) mainEl.setAttribute("data-state", "empty");
       emptyEl.hidden = false;
       resultEl.hidden = true;
       netHint.hidden = true;
@@ -367,6 +371,7 @@
       gross = grossFromNet(parsed.value, options);
       var r = compute(gross, options);
       if (r.net < 0) {
+        if (mainEl) mainEl.setAttribute("data-state", "empty");
         errorEl.textContent = "The deductions are higher than this pay. Check the amount.";
         input.setAttribute("aria-invalid", "true");
         emptyEl.hidden = true;
@@ -380,6 +385,7 @@
       gross = parsed.value;
       var r = compute(gross, options);
       if (r.net < 0) {
+        if (mainEl) mainEl.setAttribute("data-state", "empty");
         errorEl.textContent = "The deductions are higher than this pay. Check the amount.";
         input.setAttribute("aria-invalid", "true");
         emptyEl.hidden = true;
@@ -389,6 +395,7 @@
       netHint.hidden = true;
     }
 
+    if (mainEl) mainEl.setAttribute("data-state", "results");
     emptyEl.hidden = true;
     resultEl.hidden = false;
 
@@ -435,5 +442,6 @@
   });
   printBtn.addEventListener("click", function () { window.print(); });
   document.getElementById("pcForm").addEventListener("submit", function (e) { e.preventDefault(); render(); });
+  if (mainEl) mainEl.setAttribute("data-state", "empty");
   render();
 })();
