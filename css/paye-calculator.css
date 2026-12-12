@@ -150,10 +150,10 @@
 .pc-form {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1.5rem;
 }
 
-.pc-form label,
+.pc-form label:not(.pc-mode-btn),
 .pc-mode legend {
     display: block;
     margin: 0 0 6px;
@@ -206,6 +206,12 @@
     border-right: 1px solid var(--pc-border);
 }
 
+@media (hover: hover) {
+    .pc-mode-btn:not(:has(input:checked)):hover {
+        background: #f4f6f8;
+    }
+}
+
 .pc-mode-btn input[type="radio"] {
     position: absolute;
     opacity: 0;
@@ -237,6 +243,14 @@
     background: #ffffff;
     border: 1px solid var(--pc-border);
     border-radius: var(--pc-radius);
+}
+
+[data-state="empty"] .pc-amount-group .pc-money-input {
+    height: 52px;
+}
+
+[data-state="results"] .pc-amount-group .pc-money-input {
+    height: 48px;
 }
 
 .pc-money-input:hover {
@@ -286,6 +300,17 @@
     font-variant-numeric: tabular-nums;
 }
 
+.pc-form .pc-money-input #pcGross {
+    font-size: 1.25rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+[data-state="empty"] .pc-amount-group #pcGross {
+    height: 50px;
+    padding: 0.2rem 0.75rem 0.2rem 0.25rem;
+}
+
 .pc-form .pc-money-input input:focus {
     outline: none;
 }
@@ -310,6 +335,7 @@
 
 .pc-hint {
     margin: 0.45rem 0 0;
+    max-width: 46ch;
     font-size: 0.875rem;
     line-height: 1.5;
     color: var(--pc-muted);
@@ -326,20 +352,23 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    height: 48px;
-    padding: 0 0.85rem;
-    background: #ffffff;
-    border: 1px solid var(--pc-border);
-    border-radius: var(--pc-radius);
+    min-height: 48px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--pc-line);
+    border-radius: 0;
     cursor: pointer;
     font-size: 0.9375rem;
     font-weight: 500;
-    color: var(--pc-ink);
+    color: var(--pc-navy);
     list-style: none;
 }
 
-.pc-other-deductions summary:hover {
-    border-color: #9aa5b1;
+@media (hover: hover) {
+    .pc-other-deductions summary:hover {
+        color: var(--pc-navy-hover);
+    }
 }
 
 .pc-other-deductions summary::-webkit-details-marker {
@@ -350,8 +379,8 @@
     content: "";
     width: 0.5rem;
     height: 0.5rem;
-    border-right: 1.75px solid var(--pc-ink);
-    border-bottom: 1.75px solid var(--pc-ink);
+    border-right: 1.75px solid currentColor;
+    border-bottom: 1.75px solid currentColor;
     transform: rotate(45deg);
     flex-shrink: 0;
     margin-right: 0.15rem;
@@ -373,13 +402,21 @@
     padding-top: 1rem;
 }
 
+[data-state="empty"] .pc-other-body {
+    grid-template-columns: minmax(0, 1fr);
+}
+
 .pc-field-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     margin: 0;
     min-width: 0;
 }
 
 .pc-other-body .pc-hint {
     grid-column: 1 / -1;
+    max-width: none;
     margin-top: 0;
 }
 
@@ -857,24 +894,30 @@
     color: var(--pc-body);
 }
 
-/* 600px+: 2x2 grid for other deductions when stacked */
-@media (min-width: 600px) {
-    .pc {
-        padding: 2.5rem 0 4.5rem;
-    }
-
+/* 400px+: 1.5rem panel padding */
+@media (min-width: 400px) {
     .pc-input-card {
         padding: 1.5rem;
     }
+}
 
-    .pc-other-body {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+/* 600px+: wider spacing and inline help actions */
+@media (min-width: 600px) {
+    .pc {
+        padding: 2.5rem 0 4.5rem;
     }
 
     .pc-help-actions {
         flex-direction: row;
         align-items: center;
         gap: 1.5rem;
+    }
+}
+
+/* 768px+: 2x2 grid for other deductions in results state */
+@media (min-width: 768px) {
+    [data-state="results"] .pc-other-body {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -910,6 +953,18 @@
         grid-column: 3;
         grid-row: 1;
         margin-top: 26px; /* aligns with 20px label + 6px margin */
+        height: 48px;
+        min-height: 48px;
+        padding: 0 0.85rem;
+        background: #ffffff;
+        border: 1px solid var(--pc-border);
+        border-radius: var(--pc-radius);
+        color: var(--pc-ink);
+    }
+
+    [data-state="results"] .pc-other-deductions > summary:hover {
+        border-color: #9aa5b1;
+        color: var(--pc-ink);
     }
 
     [data-state="results"] .pc-other-deductions::details-content {
