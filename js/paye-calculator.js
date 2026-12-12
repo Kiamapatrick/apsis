@@ -4,7 +4,7 @@
   "use strict";
 
   var RATES = {
-    checkedOn: "7 November 2026",
+    checkedOn: "12 December 2026",
     // Upper edge of each band (monthly taxable pay, KES). KRA PAYE guide 2025/26.
     bands: [
       { upTo: 24000, rate: 0.10 },
