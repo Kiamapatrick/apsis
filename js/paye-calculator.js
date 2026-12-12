@@ -100,8 +100,50 @@
     return { gross: gross, employerNssf: empNssf, employerLevy: empLevy, nita: nita, total: total };
   }
 
+  function workingSteps(r) {
+    // Deduction lines for the first table (between "Less NSSF, SHIF and housing levy" and "Taxable pay")
+    var extraPensionAmt = r.pensionDeduction - r.nssf;
+    var deductionLines = [
+      { label: "Less NSSF, SHIF and housing levy", value: r.nssf + r.shif + r.levy }
+    ];
+    if (extraPensionAmt > 0) {
+      deductionLines.push({ label: "Less extra pension contributions", value: extraPensionAmt });
+    }
+    if (r.prmfDeduction > 0) {
+      deductionLines.push({ label: "Less post-retirement medical fund", value: r.prmfDeduction });
+    }
+    if (r.mortgageDeduction > 0) {
+      deductionLines.push({ label: "Less mortgage interest", value: r.mortgageDeduction });
+    }
+
+    // Band lines (unchanged)
+    var bandLines = r.bands.map(function (b) {
+      return { from: b.from, to: b.to, rate: b.rate, amount: b.amount, tax: b.tax };
+    });
+
+    // Relief lines for the third table (after "Tax before relief")
+    var taxBefore = r.taxBefore;
+    var personalShown = Math.min(r.relief, taxBefore);
+    var insuranceShown = Math.min(r.insuranceRelief, taxBefore - personalShown);
+    var reliefLines = [
+      { label: "Less personal relief", value: personalShown }
+    ];
+    if (insuranceShown > 0) {
+      reliefLines.push({ label: "Less insurance relief", value: insuranceShown });
+    }
+
+    return {
+      deductionLines: deductionLines,
+      taxable: r.taxable,
+      bandLines: bandLines,
+      taxBefore: taxBefore,
+      reliefLines: reliefLines,
+      paye: r.paye
+    };
+  }
+
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { compute: compute, taxOnTaxable: taxOnTaxable, grossFromNet: grossFromNet, employerCost: employerCost, RATES: RATES };
+    module.exports = { compute: compute, taxOnTaxable: taxOnTaxable, grossFromNet: grossFromNet, employerCost: employerCost, workingSteps: workingSteps, RATES: RATES };
     return;
   }
 
@@ -199,11 +241,11 @@
   }
 
   function renderExtraRows(r) {
-    // Extra deduction rows in payslip
-    var payslipBody = document.querySelector(".pc-payslip tbody");
-    var existingExtra = payslipBody.querySelectorAll(".pc-extra-row");
-    existingExtra.forEach(function (row) { row.remove(); });
+    // Remove existing extra rows from ALL tables (payslip + both working-card tables)
+    document.querySelectorAll(".pc-extra-row").forEach(function (row) { row.remove(); });
 
+    // Extra deduction rows in payslip (unchanged behavior)
+    var payslipBody = document.querySelector(".pc-payslip tbody");
     var extraRows = [];
     if (r.extraPension > 0) {
       extraRows.push({ label: "Extra pension contributions", value: r.extraPension });
@@ -228,27 +270,21 @@
       payslipBody.insertBefore(tr, payeRow);
     });
 
-    // Working section: extra deductions and insurance relief
-    var stepsBody = document.querySelector(".pc-steps:last-of-type tbody");
-    var existingWorkExtra = stepsBody.querySelectorAll(".pc-extra-row");
-    existingWorkExtra.forEach(function (row) { row.remove(); });
-
-    var workRows = [];
-    if (r.extraPension > 0) {
-      workRows.push({ label: "Less extra pension contributions", value: r.extraPension });
+    // Working section: extra deductions in FIRST table (before Taxable pay)
+    var taxableRow = document.getElementById("pcWTaxableRow");
+    var workDeductionRows = [];
+    var extraPensionAmt = r.pensionDeduction - r.nssf;
+    if (extraPensionAmt > 0) {
+      workDeductionRows.push({ label: "Less extra pension contributions", value: extraPensionAmt });
     }
-    if (r.prmf > 0) {
-      workRows.push({ label: "Less post-retirement medical fund", value: r.prmf });
+    if (r.prmfDeduction > 0) {
+      workDeductionRows.push({ label: "Less post-retirement medical fund", value: r.prmfDeduction });
     }
     if (r.mortgageDeduction > 0) {
-      workRows.push({ label: "Less mortgage interest deduction", value: r.mortgageDeduction });
-    }
-    if (r.insuranceRelief > 0) {
-      workRows.push({ label: "Less insurance relief", value: r.insuranceRelief, isRelief: true });
+      workDeductionRows.push({ label: "Less mortgage interest", value: r.mortgageDeduction });
     }
 
-    var payeWorkRow = document.getElementById("pcWPaye").closest("tr");
-    workRows.forEach(function (row) {
+    workDeductionRows.forEach(function (row) {
       var tr = document.createElement("tr");
       tr.className = "pc-extra-row";
       var th = document.createElement("th");
@@ -259,8 +295,27 @@
       td.textContent = money(row.value);
       tr.appendChild(th);
       tr.appendChild(td);
-      stepsBody.insertBefore(tr, payeWorkRow);
+      taxableRow.parentNode.insertBefore(tr, taxableRow);
     });
+
+    // Working section: insurance relief in THIRD table (before PAYE)
+    var payeWorkRow = document.getElementById("pcWPayeRow");
+    var taxBefore = r.taxBefore;
+    var personalShown = Math.min(r.relief, taxBefore);
+    var insuranceShown = Math.min(r.insuranceRelief, taxBefore - personalShown);
+    if (insuranceShown > 0) {
+      var tr = document.createElement("tr");
+      tr.className = "pc-extra-row";
+      var th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = "Less insurance relief";
+      var td = document.createElement("td");
+      td.className = "pc-num";
+      td.textContent = money(insuranceShown);
+      tr.appendChild(th);
+      tr.appendChild(td);
+      payeWorkRow.parentNode.insertBefore(tr, payeWorkRow);
+    }
   }
 
   function render() {
@@ -337,6 +392,8 @@
     emptyEl.hidden = true;
     resultEl.hidden = false;
 
+    var steps = workingSteps(r);
+
     set("pcGrossOut", money(r.gross));
     set("pcNssf", money(r.nssf));
     set("pcShif", money(r.shif));
@@ -345,7 +402,8 @@
     set("pcNet", money(r.net));
 
     set("pcWGross", money(r.gross));
-    set("pcWDeductions", money(r.nssf + r.shif + r.levy + r.pensionDeduction + r.prmfDeduction + r.mortgageDeduction));
+    // BUG 1 FIX: pcWDeductions = NSSF + SHIF + levy only
+    set("pcWDeductions", money(r.nssf + r.shif + r.levy));
     set("pcTaxable", money(r.taxable));
     set("pcTaxBefore", money(r.taxBefore));
     set("pcRelief", money(Math.min(r.relief, r.taxBefore)));

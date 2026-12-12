@@ -2,39 +2,36 @@
    Everything is namespaced .tools* so no other page is affected. */
 
 .tools {
-    --tools-line: #e3dfd6;
-    --tools-line-strong: #d9d4c8;
+    --tools-line: #d8dee6;
+    --tools-line-strong: #cbd5e1;
+    --tools-surface: #ffffff;
+    --tools-surface-alt: #f8fafc;
     --tools-ink: var(--text-hero, #14202e);
-    --tools-muted: var(--text-muted, #64748b);
+    --tools-body: #334155;
+    --tools-muted: #475569;
     --tools-navy: var(--navy, #0d2137);
     --tools-orange: var(--orange, #f58220);
-
-    /* Card tokens (same as .pc) */
-    --tools-card-border: #e3dfd6;
-    --tools-card-radius: 20px;
-    --tools-card-shadow-rest: 0 2px 6px rgba(13, 33, 55, 0.10), 0 22px 40px -14px rgba(13, 33, 55, 0.40);
-    --tools-card-shadow-rest-narrow: 0 2px 6px rgba(13, 33, 55, 0.10), 0 12px 24px -10px rgba(13, 33, 55, 0.30);
-    --tools-card-shadow-hover: 0 4px 10px rgba(13, 33, 55, 0.14), 0 30px 50px -16px rgba(13, 33, 55, 0.55);
+    --tools-radius: 6px;
 
     margin-top: 76px;               /* clears the fixed navbar */
-    padding: 3rem 0 5rem;
-    background: var(--off-white, #f7f9fc);
+    padding: 2rem 0 4rem;
+    background: #ffffff;
     color: var(--tools-ink);
 }
 
 .tools-wrap {
     width: 100%;
-    max-width: 1140px;
+    max-width: 960px;
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 1rem;
 }
 
-/* Breadcrumb - same pattern as .pc-crumbs */
+/* Breadcrumb - keep existing structure and styling */
 .tools-crumbs {
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
     font-size: 0.875rem;
     color: var(--tools-muted);
 }
@@ -50,7 +47,7 @@
 }
 
 .tools-crumbs a:focus-visible {
-    outline: 2px solid var(--tools-orange);
+    outline: 2px solid var(--tools-navy);
     outline-offset: 3px;
 }
 
@@ -70,169 +67,162 @@
 
 /* Header */
 .tools-head {
-    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid var(--tools-line);
 }
 
 .tools-head h1 {
     margin: 0 0 0.75rem;
-    font-weight: 500;
-    font-size: clamp(2.1rem, 3.6vw, 3rem);
-    line-height: 1.05;
-    color: var(--tools-ink);
+    font-family: "Playfair Display", serif;
+    font-weight: 600;
+    font-size: clamp(1.875rem, 3.6vw, 2.625rem);
+    line-height: 1.15;
+    color: var(--tools-navy);
     text-wrap: balance;
 }
 
 .tools-head p {
     margin: 0;
-    max-width: 34em;
-    font-size: 1.125rem;
-    line-height: 1.7;
-    color: #3a4759;
+    max-width: 40em;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--tools-body);
     text-wrap: pretty;
 }
 
-/* Card grid: 3 cols desktop, 2 tablet, 1 phone */
+/* Tools grid: 1 col mobile-first, 2 cols on wide screens */
 .tools-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
 }
 
-/* Tablet */
-@media (max-width: 900px) {
-    .tools-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-/* Phone */
-@media (max-width: 640px) {
-    .tools-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Tools card */
+/* Tool entry: single large tap target, clean border, no heavy shadow */
 .tools-card {
     position: relative;
     display: flex;
     flex-direction: column;
-    background: #fff;
-    border: 1px solid var(--tools-card-border);
-    border-radius: var(--tools-card-radius);
-    box-shadow: var(--tools-card-shadow-rest);
-    padding: 1.75rem;
-    text-decoration: none;
+    justify-content: space-between;
+    gap: 1.25rem;
+    background: var(--tools-surface);
+    border: 1px solid var(--tools-line-strong);
+    border-radius: var(--tools-radius);
+    padding: 1.25rem;
     color: inherit;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-@media (max-width: 640px) {
-    .tools-card {
-        padding: 1.25rem;
-        border-radius: 16px;
-        box-shadow: var(--tools-card-shadow-rest-narrow);
-    }
+.tools-card--secondary {
+    background: var(--tools-surface-alt);
+    border-color: var(--tools-line);
 }
 
-/* Hover effect - only for the two cards here, using .belt-card--blog pattern */
 @media (hover: hover) {
     .tools-card:hover {
-        border-color: #c9c3b6;
-        box-shadow: var(--tools-card-shadow-hover);
-        transform: translateY(-4px);
+        border-color: var(--tools-navy);
+        background: var(--tools-surface-alt);
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .tools-card {
-        transition: none;
-    }
-
-    .tools-card:hover {
-        box-shadow: var(--tools-card-shadow-rest);
-        transform: none;
-    }
+.tools-card:has(.tools-card__link:focus-visible) {
+    outline: 3px solid var(--tools-navy);
+    outline-offset: 2px;
+    border-color: var(--tools-navy);
 }
 
-/* Card media area with icon */
-.tools-card__media {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 1rem;
-}
-
-.tools-icon {
-    width: 48px;
-    height: 48px;
-    color: var(--tools-navy);
-}
-
-.tools-icon .ti-main {
-    stroke: var(--tools-navy);
-    stroke-width: 1.75;
-}
-
-.tools-icon .ti-accent {
-    stroke: var(--tools-orange);
-    stroke-width: 1.75;
-}
-
-/* Card body */
 .tools-card__body {
     flex: 1;
 }
 
 .tools-card__title {
-    margin: 0 0 0.75rem;
-    font-family: "Playfair Display", serif;
-    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
-    font-weight: 500;
-    line-height: 1.2;
-    color: var(--tools-ink);
-    text-wrap: balance;
+    margin: 0 0 0.5rem;
+    font-family: "DM Sans", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--tools-navy);
 }
 
 .tools-card__text {
     margin: 0;
-    font-size: 0.9375rem;
-    line-height: 1.7;
-    color: var(--tools-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--tools-body);
     text-wrap: pretty;
 }
 
-/* Visible link text inside card - real inline text links */
+/* Visible action link (stretched ::after makes the whole card one tap target) */
 .tools-card__link {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    margin-top: 1rem;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: var(--tools-orange);
-    text-decoration: none;
-    border-bottom: 1px solid var(--tools-orange);
-    transition: color 0.2s ease, border-color 0.2s ease;
+    align-self: flex-start;
+    min-height: 44px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--tools-navy);
+    text-decoration: underline;
+    text-decoration-color: var(--tools-orange);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    transition: color 0.15s ease;
 }
 
 .tools-card__link:hover {
     color: var(--tools-navy);
-    border-bottom-color: var(--tools-navy);
 }
 
 .tools-card__link:focus-visible {
-    outline: 2px solid var(--tools-orange);
-    outline-offset: 3px;
+    outline: 3px solid var(--tools-navy);
+    outline-offset: 2px;
+    border-radius: 2px;
 }
 
-/* Stretched link - whole card is clickable */
 .tools-card__link::after {
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: var(--tools-card-radius);
+    border-radius: var(--tools-radius);
     z-index: 1;
+}
+
+/* Tablet and desktop */
+@media (min-width: 640px) {
+    .tools {
+        padding: 2.5rem 0 4.5rem;
+    }
+
+    .tools-wrap {
+        padding: 0 1.5rem;
+    }
+
+    .tools-head {
+        padding-bottom: 1.75rem;
+        margin-bottom: 2rem;
+    }
+
+    .tools-head p {
+        font-size: 1.0625rem;
+    }
+
+    .tools-card {
+        padding: 1.5rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tools-crumbs a,
+    .tools-card,
+    .tools-card__link {
+        transition: none;
+    }
 }
 
 /* Print styles */
@@ -257,7 +247,6 @@
     }
 
     .tools-card {
-        box-shadow: none !important;
         border: 1px solid var(--tools-line) !important;
         break-inside: avoid;
         page-break-inside: avoid;
