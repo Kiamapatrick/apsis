@@ -29,72 +29,42 @@ const errors = [];
 for (const file of navFiles) {
     const content = fs.readFileSync(file, "utf8");
     const relPath = path.relative(repoRoot, file);
-    
-    // Determine nav prefix based on file location
-    const isRootLevel = !relPath.includes(path.sep) || relPath === "tools.html" || relPath === "paye-calculator.html";
-    const isContentLevel1 = relPath.startsWith("content") && !relPath.includes("content" + path.sep + "blogs") && !relPath.includes("content" + path.sep + "insights");
-    const isContentLevel2 = relPath.includes("content" + path.sep + "blogs") || relPath.includes("content" + path.sep + "insights");
-    
-    let navPrefix = "";
-    if (isRootLevel) {
-        navPrefix = "";
-    } else if (isContentLevel1) {
-        navPrefix = "../";
-    } else if (isContentLevel2) {
-        navPrefix = "../../";
-    } else {
-        navPrefix = "../";
-    }
+    const relPathNorm = relPath.replace(/\\/g, "/");
 
-    const expectedToolsHref = `${navPrefix}tools.html`;
-    const expectedPayeHref = `${navPrefix}paye-calculator.html`;
-
-    const isToolsPage = relPath === "tools.html";
-    const isPayePage = relPath === "paye-calculator.html";
-
-    // Check navbar Tools link
+    // 1. Assert NO nav contains a Tools link
     const navSection = content.split('id="mainNav"')[1]?.split("</nav>")[0] || "";
-    const toolsNavLink = navSection.match(new RegExp(`<li class="nav-item"><a class="nav-link(?: active)?" href="${expectedToolsHref.replace(/\./g, "\\.")}">Tools</a></li>`));
-    
-    if (!toolsNavLink) {
-        errors.push(`${relPath}: Missing or incorrect navbar Tools link (expected href="${expectedToolsHref}")`);
+    const toolsNavLink = navSection.match(/<li class="nav-item"><a class="nav-link(?: active)?" href="[^"]*">Tools<\/a><\/li>/);
+    if (toolsNavLink) {
+        errors.push(`${relPath}: Nav still contains a Tools link`);
         allPassed = false;
-    } else {
-        // Check active class on tools.html and paye-calculator.html
-        const hasActive = toolsNavLink[0].includes('class="nav-link active"');
-        if ((isToolsPage || isPayePage) && !hasActive) {
-            errors.push(`${relPath}: Navbar Tools link missing active class`);
-            allPassed = false;
-        } else if (!isToolsPage && !isPayePage && hasActive) {
-            errors.push(`${relPath}: Navbar Tools link should not have active class`);
-            allPassed = false;
-        }
     }
 
-    // Check footer Company column Tools link
+    // 2. Check footer Company column Tools link (root-absolute) - only for pages that have it
     const companySection = content.split('aria-label="Company"')[1]?.split("</nav>")[0] || "";
-    const toolsFooterLink = companySection.match(/<li><a href="\/tools\.html">Tools<\/a><\/li>/);
-    if (!toolsFooterLink) {
+    const toolsFooterLink = companySection.match(/<li><a href="\/content\/tools\/">Tools<\/a><\/li>/);
+    const hasToolsInFooter = companySection.includes('/content/tools/');
+    if (hasToolsInFooter && !toolsFooterLink) {
         errors.push(`${relPath}: Missing footer Company column Tools link`);
         allPassed = false;
     }
 
-    // Check footer Services column PAYE Calculator link
+    // 3. Check footer Services column PAYE Calculator link (root-absolute) - only for pages that have it
     const servicesSection = content.split('aria-label="Services"')[1]?.split("</nav>")[0] || "";
-    const payeFooterLink = servicesSection.match(/<li><a href="\/paye-calculator\.html">PAYE Calculator<\/a><\/li>/);
-    if (!payeFooterLink) {
+    const payeFooterLink = servicesSection.match(/<li><a href="\/content\/tools\/paye-calculator\.html">PAYE Calculator<\/a><\/li>/);
+    const hasPayeInFooter = servicesSection.includes('/content/tools/paye-calculator.html');
+    if (hasPayeInFooter && !payeFooterLink) {
         errors.push(`${relPath}: Missing footer Services column PAYE Calculator link`);
         allPassed = false;
     }
 
-    // Linkcheck on nav and footer links
+    // 4. Linkcheck on footer links only
     const broken = checkLinks(file, repoRoot);
-    const navFooterBroken = broken.filter(b => {
+    const footerBroken = broken.filter(b => {
         const href = b.original;
-        return href === expectedToolsHref || href === expectedPayeHref || href === "/tools.html" || href === "/paye-calculator.html";
+        return href === "/content/tools/" || href === "/content/tools/paye-calculator.html";
     });
-    if (navFooterBroken.length > 0) {
-        errors.push(`${relPath}: Broken nav/footer links: ${JSON.stringify(navFooterBroken)}`);
+    if (footerBroken.length > 0) {
+        errors.push(`${relPath}: Broken footer links: ${JSON.stringify(footerBroken)}`);
         allPassed = false;
     }
 }

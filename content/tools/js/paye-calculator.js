@@ -429,7 +429,7 @@
     var now = new Date();
     var dateStr = now.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
     var timeStr = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-    printDateEl.textContent = "Estimate calculated on " + dateStr + " at " + timeStr + " at apsis.co.ke/paye-calculator.html";
+    printDateEl.textContent = "Estimate calculated on " + dateStr + " at " + timeStr + " at apsis.co.ke/content/tools/paye-calculator.html";
     printDateEl.hidden = false;
   }
 

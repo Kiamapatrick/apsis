@@ -129,10 +129,10 @@
     color: #3a4759;
 }
 
-/* ── Explain grid (two cards: Blogs / Insights) ──────────── */
+/* ── Explain grid (three cards: Blogs / Insights / Tools) ───── */
 .ct-explain {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.75rem;
 }
 
@@ -1511,6 +1511,7 @@
 [data-reveal]:nth-child(2) { transition-delay: 0.08s; }
 [data-reveal]:nth-child(3) { transition-delay: 0.16s; }
 [data-reveal]:nth-child(4) { transition-delay: 0.24s; }
+[data-reveal]:nth-child(5) { transition-delay: 0.32s; }
 
 
 /* ────────────────────────────────────────────────────────────
@@ -1522,7 +1523,7 @@
     }
 
     .ct-explain {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .ct-latest-cards {
@@ -1568,6 +1569,10 @@
 
 @media (max-width: 640px) {
     .hub-hero { padding: 4rem 0 3rem; }
+
+    .ct-explain {
+        grid-template-columns: minmax(0, 1fr);
+    }
 
     .ct-latest-cards,
     .related-grid {

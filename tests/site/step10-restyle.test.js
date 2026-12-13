@@ -3,8 +3,8 @@ const path = require("path");
 const { checkLinks } = require("./helpers/linkcheck.js");
 
 // Test: paye-calculator.html restyling
-const html = fs.readFileSync("paye-calculator.html", "utf8");
-const css = fs.readFileSync("css/paye-calculator.css", "utf8");
+const html = fs.readFileSync("content/tools/paye-calculator.html", "utf8");
+const css = fs.readFileSync("content/tools/css/paye-calculator.css", "utf8");
 
 // 1. At least 5 elements with class pc-card
 const pcCardMatches = html.match(/class="[^"]*pc-card[^"]*"/g) || [];
@@ -13,14 +13,14 @@ if (pcCardMatches.length < 5) {
 }
 console.log(`  Found ${pcCardMatches.length} pc-card elements`);
 
-// 2. Breadcrumb has three items with correct hrefs
+// 2. Breadcrumb has four items with correct hrefs (Home > Content > Tools > PAYE Calculator)
 if (!html.includes('class="pc-crumbs"')) {
     throw new Error("Missing pc-crumbs breadcrumb");
 }
-if (!html.includes('href="index.html"') || !html.match(/Home.*Tools.*PAYE calculator/s)) {
+if (!html.includes('href="../../index.html"') || !html.match(/Home.*Content.*Tools.*PAYE calculator/s)) {
     throw new Error("Breadcrumb missing correct items");
 }
-console.log("  Breadcrumb has three items with correct structure");
+console.log("  Breadcrumb has four items with correct structure");
 
 // 3. CSS defines --pc-card-shadow-rest with exact value and .pc-card uses it
 const shadowRestValue = "0 2px 6px rgba(13, 33, 55, 0.10), 0 22px 40px -14px rgba(13, 33, 55, 0.40)";
@@ -44,7 +44,7 @@ if (!html.includes('value="gross"') || !html.includes('value="net"')) {
 }
 console.log("  Radio inputs for gross and net exist");
 
-// 6. BreadcrumbList JSON-LD parses
+// 6. BreadcrumbList JSON-LD parses with 4 items
 const breadcrumbJsonLdMatch = html.match(/<script type="application\/ld\+json">\s*\{\s*"@context":\s*"https:\/\/schema\.org",\s*"@type":\s*"BreadcrumbList"/);
 if (!breadcrumbJsonLdMatch) {
     throw new Error("BreadcrumbList JSON-LD not found");
@@ -56,7 +56,7 @@ for (const script of jsonLdScriptMatch || []) {
     const content = script.replace(/<\/?script[^>]*>/g, "").trim();
     try {
         const parsed = JSON.parse(content);
-        if (parsed["@type"] === "BreadcrumbList" && Array.isArray(parsed.itemListElement) && parsed.itemListElement.length === 3) {
+        if (parsed["@type"] === "BreadcrumbList" && Array.isArray(parsed.itemListElement) && parsed.itemListElement.length === 4) {
             foundBreadcrumb = true;
             break;
         }
@@ -65,24 +65,23 @@ for (const script of jsonLdScriptMatch || []) {
     }
 }
 if (!foundBreadcrumb) {
-    throw new Error("BreadcrumbList JSON-LD not valid or missing 3 items");
+    throw new Error("BreadcrumbList JSON-LD not valid or missing 4 items");
 }
-console.log("  BreadcrumbList JSON-LD parses with 3 items");
+console.log("  BreadcrumbList JSON-LD parses with 4 items");
 
 // 7. Help card has links to contact.html and payroll article
-if (!html.includes('href="contact.html"') || !html.includes('href="content/insights/payroll-tax-services-kenya.html"')) {
+if (!html.includes('href="../../contact.html"') || !html.includes('href="../../content/insights/payroll-tax-services-kenya.html"')) {
     throw new Error("Help card missing required links");
 }
 console.log("  Help card has links to contact.html and payroll article");
 
-// 8. Linkcheck returns no broken links for paye-calculator.html (tools.html may be missing)
+// 8. Linkcheck returns no broken links for paye-calculator.html
 const repoRoot = path.resolve(".");
-const broken = checkLinks("paye-calculator.html", repoRoot);
-const nonToolsBroken = broken.filter(b => !b.original.includes("tools.html"));
-if (nonToolsBroken.length > 0) {
-    console.error("Broken links:", JSON.stringify(nonToolsBroken, null, 2));
-    throw new Error(`Found ${nonToolsBroken.length} broken links (excluding tools.html)`);
+const broken = checkLinks("content/tools/paye-calculator.html", repoRoot);
+if (broken.length > 0) {
+    console.error("Broken links:", JSON.stringify(broken, null, 2));
+    throw new Error(`Found ${broken.length} broken links`);
 }
-console.log("  Linkcheck passes (no broken links except possibly tools.html)");
+console.log("  Linkcheck passes");
 
 console.log("Step 10 restyle test passed.");
