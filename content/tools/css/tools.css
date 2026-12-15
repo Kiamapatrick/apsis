@@ -148,6 +148,14 @@
     text-wrap: pretty;
 }
 
+.tools-card__disclaimer {
+    margin: 0.5rem 0 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--tools-muted);
+}
+
 /* Visible action link (stretched ::after makes the whole card one tap target) */
 .tools-card__link {
     display: inline-flex;

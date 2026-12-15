@@ -425,11 +425,11 @@
     set("pcEmpNita", money(ec.nita));
     set("pcEmpTotal", money(ec.total));
 
-    // Update print date
+    // Update print date and disclaimer
     var now = new Date();
     var dateStr = now.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
     var timeStr = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-    printDateEl.textContent = "Estimate calculated on " + dateStr + " at " + timeStr + " at apsis.co.ke/content/tools/paye-calculator.html";
+    printDateEl.textContent = "Estimate calculated on " + dateStr + " at " + timeStr + " at apsis.co.ke/content/tools/paye-calculator.html. This calculator gives estimates only, based on the statutory rates and rules in force at the time it was last updated. Results may differ from your actual payslip or from KRA's figures, and errors may occur. It is not tax, legal or payroll advice. For professional advice on your own situation, please contact APSIS.";
     printDateEl.hidden = false;
   }
 
