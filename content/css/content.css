@@ -275,6 +275,18 @@
     gap: 1.25rem;
 }
 
+/* Single card row (e.g., Latest Tools) */
+.ct-latest-cards--single {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+}
+
+@media (max-width: 900px) {
+    .ct-latest-cards--single {
+        max-width: none;
+    }
+}
+
 .ct-latest-card {
     display: flex;
     flex-direction: column;
