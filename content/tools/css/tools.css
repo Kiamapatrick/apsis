@@ -1,0 +1,244 @@
+/* APSIS Tools hub. Loads after style-v2.css and reuses its colour variables.
+   Everything is namespaced .tools* so no other page is affected. */
+
+.tools {
+    --tools-line: #e2e6ec;
+    --tools-border: #d5dbe1;
+    --tools-surface: #ffffff;
+    --tools-ink: #14202e;
+    --tools-body: #334155;
+    --tools-muted: #475569;
+    --tools-navy: #0d2137;
+    --tools-orange: #f58220;
+    --tools-radius: 4px;
+
+    margin-top: 76px;               /* clears the fixed navbar */
+    padding: 2rem 0 4rem;
+    background: #ffffff;
+    color: var(--tools-ink);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.tools-wrap {
+    width: 100%;
+    padding-inline: 0.75rem;
+}
+
+/* Breadcrumb */
+.tools-crumbs {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--tools-muted);
+}
+
+.tools-crumbs a {
+    color: var(--tools-ink);
+    text-decoration: none;
+}
+
+.tools-crumbs a:hover {
+    text-decoration: underline;
+}
+
+.tools-crumbs a:focus-visible {
+    outline: 2px solid var(--tools-navy);
+    outline-offset: 2px;
+}
+
+.tools-crumbs svg {
+    width: 10px;
+    height: 10px;
+    fill: none;
+    stroke: var(--tools-orange);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tools-crumbs span[aria-current="page"] {
+    color: var(--tools-muted);
+}
+
+/* Header */
+.tools-head {
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--tools-line);
+}
+
+.tools-head h1 {
+    margin: 0 0 0.625rem;
+    font-family: "Playfair Display", serif;
+    font-weight: 600;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.15;
+    color: var(--tools-ink);
+    text-wrap: balance;
+}
+
+.tools-head p {
+    margin: 0;
+    max-width: 44em;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--tools-body);
+    text-wrap: pretty;
+}
+
+/* Tools grid: 1 col mobile-first, 2 cols on wide screens */
+.tools-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+}
+
+/* Tool entry: single large tap target, 1px neutral border, 4px radius */
+.tools-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    background: var(--tools-surface);
+    border: 1px solid var(--tools-border);
+    border-radius: var(--tools-radius);
+    padding: 1.25rem;
+    color: inherit;
+}
+
+.tools-card--secondary {
+    background: #ffffff;
+    border-color: var(--tools-line);
+}
+
+@media (hover: hover) {
+    .tools-card:hover {
+        border-color: #9aa5b1;
+    }
+}
+
+.tools-card:has(.tools-card__link:focus-visible) {
+    outline: 2px solid var(--tools-navy);
+    outline-offset: 2px;
+}
+
+.tools-card__body {
+    flex: 1;
+}
+
+.tools-card__title {
+    margin: 0 0 0.5rem;
+    font-family: "DM Sans", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--tools-ink);
+}
+
+.tools-card__text {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--tools-body);
+    text-wrap: pretty;
+}
+
+.tools-card__disclaimer {
+    margin: 0.5rem 0 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--tools-muted);
+}
+
+/* Visible action link (stretched ::after makes the whole card one tap target) */
+.tools-card__link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 44px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--tools-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--tools-orange);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+}
+
+.tools-card__link:focus-visible {
+    outline: 2px solid var(--tools-navy);
+    outline-offset: 2px;
+}
+
+.tools-card__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--tools-radius);
+    z-index: 1;
+}
+
+/* Tablet and desktop */
+@media (min-width: 600px) {
+    .tools {
+        padding: 2.5rem 0 4.5rem;
+    }
+
+    .tools-card {
+        padding: 1.5rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+/* Print styles */
+@media print {
+    .tools {
+        margin-top: 0;
+        padding: 0;
+        background: #ffffff;
+    }
+
+    .tools-wrap {
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .tools-head {
+        margin-bottom: 1.5rem;
+    }
+
+    .tools-crumbs {
+        display: none !important;
+    }
+
+    .tools-card {
+        border: 1px solid var(--tools-line) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .tools-card__link::after {
+        display: none !important;
+    }
+
+    /* Hide site frame elements */
+    #mainNav,
+    #preloader,
+    .site-footer,
+    #apsis-chat-btn,
+    #apsis-chat {
+        display: none !important;
+    }
+}

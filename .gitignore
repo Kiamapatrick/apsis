@@ -1,2 +1,16 @@
 .vscode/
 js/test*.js
+
+# local scratch scripts, never commit
+/debug*.js
+/test-regex*.js
+/test-strings.js
+/check_*.py
+/fix_*.py
+/fix_*.ps1
+/fix-*.js
+/find_start.py
+/debug_start_end.py
+/verify_jsonld.py
+/add-tools-links.js
+*.tmp
