@@ -1,0 +1,373 @@
+/* ============================================================
+   APSIS Business Consulting – cookie-consent.css
+   Scoped styles for the cookie consent banner and settings modal.
+   Uses the existing APSIS identity: navy #0d2137, orange #f58220,
+   DM Sans typography, Bootstrap button conventions.
+   ============================================================ */
+
+/* ── Banner ─────────────────────────────────────────────── */
+
+.apis-cookie-banner {
+    position: fixed;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    bottom: 0;
+    z-index: 10000;
+    background: #ffffff;
+    border-top: 1px solid #dbe3ec;
+    box-shadow: 0 -4px 12px rgba(13, 33, 55, 0.08);
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Sego UI", Roboto, sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #1a1a1a;
+}
+
+.apis-cookie-banner[hidden] {
+    display: none;
+}
+
+.apis-cookie-banner__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.apis-cookie-banner__title {
+    margin: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0d2137;
+}
+
+.apis-cookie-banner__text {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #334155;
+}
+
+.apis-cookie-banner__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.apis-cookie-banner__links {
+    display: flex;
+    justify-content: flex-end;
+    font-size: 0.85rem;
+}
+
+.apis-cookie-banner__privacy-link {
+    color: #0d2137;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+.apis-cookie-banner__privacy-link:hover {
+    color: #f58220;
+}
+
+/* ── Buttons (reuse APSIS button look) ─────────────────── */
+
+.apis-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 0.55rem 1.1rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.apis-btn:focus-visible {
+    outline: 2px solid #5fd0ff;
+    outline-offset: 2px;
+}
+
+.apis-btn--primary {
+    background: #0d2137;
+    color: #ffffff;
+    border-color: #0d2137;
+}
+
+.apis-btn--primary:hover {
+    background: #17426f;
+    border-color: #17426f;
+    color: #ffffff;
+}
+
+.apis-btn--outline {
+    background: transparent;
+    color: #0d2137;
+    border-color: #0d2137;
+}
+
+.apis-btn--outline:hover {
+    background: #0d2137;
+    color: #ffffff;
+}
+
+.apis-cookie-banner__btn {
+    width: 100%;
+}
+
+@media (min-width: 576px) {
+    .apis-cookie-banner__inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.5rem;
+    }
+
+    .apis-cookie-banner__copy {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .apis-cookie-banner__actions {
+        flex-direction: row;
+        flex-shrink: 0;
+        gap: 0.5rem;
+    }
+
+    .apis-cookie-banner__btn {
+        width: auto;
+    }
+
+    .apis-cookie-banner__links {
+        margin-left: 1rem;
+        flex-shrink: 0;
+    }
+}
+
+/* ── Overlay & Settings Modal ──────────────────────────── */
+
+.apis-cookie-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10500;
+    background: rgba(13, 33, 55, 0.35);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.apis-cookie-overlay[hidden] {
+    display: none;
+}
+
+.apis-cookie-modal {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #dbe3ec;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 1.5rem;
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Sego UI", Roboto, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #1a1a1a;
+    box-shadow: 0 12px 40px rgba(13, 33, 55, 0.25);
+}
+
+.apis-cookie-modal[hidden] {
+    display: none;
+}
+
+.apis-cookie-modal__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 1rem;
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #64748b;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 4px;
+}
+
+.apis-cookie-modal__close:hover {
+    color: #0d2137;
+    background: #f1f5f9;
+}
+
+.apis-cookie-modal__title {
+    margin: 0 0 0.5rem 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #0d2137;
+}
+
+.apis-cookie-modal__intro {
+    margin: 0 0 1.25rem 0;
+    font-size: 0.95rem;
+    color: #334155;
+}
+
+.apis-cookie-modal__category {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.apis-cookie-modal__category:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.apis-cookie-modal__category-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.apis-cookie-modal__category-name {
+    font-weight: 700;
+    color: #0d2137;
+    font-size: 1rem;
+}
+
+.apis-cookie-modal__category-state {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #0d2137;
+}
+
+.apis-cookie-modal__category-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #334155;
+}
+
+/* ── Toggle switch ─────────────────────────────────────── */
+
+.apis-cookie-modal__toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.apis-cookie-modal__toggle-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+}
+
+.apis-cookie-modal__toggle-slider {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 22px;
+    background: #cbd5e1;
+    border-radius: 11px;
+    transition: background 0.2s;
+}
+
+.apis-cookie-modal__toggle-slider::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+
+.apis-cookie-modal__toggle-input:checked + .apis-cookie-modal__toggle-slider {
+    background: #0d2137;
+}
+
+.apis-cookie-modal__toggle-input:checked + .apis-cookie-modal__toggle-slider::after {
+    transform: translateX(18px);
+}
+
+.apis-cookie-modal__toggle-input:focus-visible + .apis-cookie-modal__toggle-slider {
+    box-shadow: 0 0 0 2px #5fd0ff;
+}
+
+/* ── Modal footer ──────────────────────────────────────── */
+
+.apis-cookie-modal__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.apis-cookie-modal__btn-cancel {
+    background: transparent;
+    color: #0d2137;
+    border: 1px solid #0d2137;
+}
+
+.apis-cookie-modal__btn-cancel:hover {
+    background: #0d2137;
+    color: #ffffff;
+}
+
+/* ── Mobile adjustments ────────────────────────────────── */
+
+@media (max-width: 575px) {
+    .apis-cookie-banner__title {
+        font-size: 1rem;
+    }
+
+    .apis-cookie-banner__text {
+        font-size: 0.85rem;
+    }
+
+    .apis-cookie-modal {
+        padding: 1.25rem;
+        font-size: 0.9rem;
+    }
+
+    .apis-cookie-modal__title {
+        font-size: 1.2rem;
+    }
+
+    .apis-cookie-modal__footer {
+        flex-direction: column;
+    }
+
+    .apis-cookie-modal__footer .apis-btn {
+        width: 100%;
+    }
+}
+
+/* ── prefers-reduced-motion ────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+    .apis-btn {
+        transition: none;
+    }
+
+    .apis-cookie-modal__toggle-slider,
+    .apis-cookie-modal__toggle-slider::after {
+        transition: none;
+    }
+}

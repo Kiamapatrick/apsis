@@ -49,14 +49,6 @@
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#0d2137" />
 
-  <!-- ═══ Google Analytics ══════════════════════════════════ -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0XYDE82RS6"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-0XYDE82RS6');
-  </script>
 
   <!-- ═══ Fonts & Performance ════════════════════════════════ -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,6 +59,7 @@
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/cookie-consent.css" />
 
   <!-- ═══ Stylesheets ════════════════════════════════════════ -->
   <link rel="stylesheet" href="css/preloader.css" />
@@ -324,14 +317,17 @@
           <h2>7. Cookies &amp; Tracking</h2>
           <p>Our website uses cookies for the following purposes:</p>
           <ul class="lg-list">
-            <li><strong>Essential:</strong> Site functionality, security, and session management — these cannot be
-              disabled</li>
-            <li><strong>Analytics:</strong> Google Analytics (GA4) — aggregated, anonymised usage data to help us
-              improve the site</li>
-            <li><strong>Preferences:</strong> Language, region, and display settings</li>
+            <li><strong>Essential:</strong> Cookies needed for the website to function, including security and session
+              management. These cannot be disabled without affecting site functionality. Your cookie preference is
+              remembered using your browser's local storage.</li>
+            <li><strong>Analytics (optional):</strong> Google Analytics (GA4) cookies help us understand how visitors
+              use the website, such as which pages are visited and how long visitors stay. This information helps us
+              improve the site. Analytics cookies are only loaded after you accept them. You can reject analytics
+              cookies at any time.</li>
           </ul>
-          <p>You can manage cookie preferences via your browser settings. Disabling essential cookies may impair site
-            functionality.</p>
+          <p>You can accept or reject analytics cookies using the cookie banner on your first visit, or change your
+            choice at any time by selecting "Cookie settings" in the website footer. You can also control and delete
+            cookies through your browser settings. Disabling cookies may affect how some parts of the website work.</p>
         </section>
 
         <!-- 8 -->
@@ -460,6 +456,7 @@
         <div class="footer-bottom-links">
           <a href="/privacy.html">Privacy Policy</a>
           <a href="/terms.html">Terms of Service</a>
+                        <button type="button" class="footer-cookie-settings" onclick="openCookieSettings()">Cookie Settings</button>
         </div>
       </div>
 
@@ -471,6 +468,9 @@
   <script src="js/legal-pages.js"></script>
 
   <script src="js/chat-widget.js" defer></script>
+
+
+    <script src="js/cookie-consent.js"></script>
 
 
 </html>

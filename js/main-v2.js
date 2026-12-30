@@ -27,9 +27,15 @@
     /* ── Preloader ─────────────────────────────────────────── */
     const preloader = document.getElementById('preloader');
     if (preloader) {
-        window.addEventListener('load', () => {
-            setTimeout(() => preloader.classList.add('hidden'), 400);
-        });
+        const hidePreloader = () => setTimeout(() => preloader.classList.add('hidden'), 400);
+        // If the page is already fully loaded when this script runs (e.g. cached resources
+        // fire `load` before the bottom-of-body script executes), hide immediately.
+        // Otherwise wait for the `load` event so resources finish first.
+        if (document.readyState === 'complete') {
+            hidePreloader();
+        } else {
+            window.addEventListener('load', hidePreloader);
+        }
     }
 
     /* ── Navbar: scroll class + active link ────────────────── */
