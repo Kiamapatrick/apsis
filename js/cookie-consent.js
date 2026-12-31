@@ -39,6 +39,7 @@
     var bannerEl = null;
     var settingsModalEl = null;
     var settingsOverlayEl = null;
+    var settingsWired = false;
 
     /* ── Storage helpers ─────────────────────────────────── */
 
@@ -62,8 +63,13 @@
             var raw = localStorage.getItem(STORAGE_KEY);
             if (!raw) return false;
             var parsed = JSON.parse(raw);
-            if (!parsed || parsed.version !== CONSENT_VERSION) return false;
-            consent = parsed;
+            if (!parsed || parsed.version !== CONSENT_VERSION || parsed.hasConsented !== true) return false;
+            consent = {
+                hasConsented: true,
+                analytics: parsed.analytics === true,
+                version: parsed.version,
+                timestamp: parsed.timestamp || null
+            };
             return true;
         } catch (e) {
             return false;
@@ -150,7 +156,7 @@
         if (bannerEl) return bannerEl;
 
         var html =
-            '<div class="apsis-cookie-banner" role="dialog" aria-modal="true" aria-label="Cookie preferences" hidden>' +
+            '<div class="apsis-cookie-banner" role="dialog" aria-label="Cookie preferences" hidden>' +
             '<div class="apsis-cookie-banner__inner">' +
             '<div class="apsis-cookie-banner__copy">' +
             '<h3 class="apsis-cookie-banner__title">Your privacy matters</h3>' +
@@ -158,14 +164,14 @@
             'APSIS uses analytics cookies to understand how visitors use our website and improve our services. ' +
             'You can accept analytics cookies, reject optional cookies or customise your preferences.' +
             '</p>' +
+            '<div class="apsis-cookie-banner__links">' +
+            '<a href="/privacy.html" class="apsis-cookie-banner__privacy-link">Privacy Policy</a>' +
+            '</div>' +
             '</div>' +
             '<div class="apsis-cookie-banner__actions">' +
             '<button type="button" class="apsis-btn apsis-btn--primary apsis-cookie-banner__btn apsis-cookie-accept">Accept all</button>' +
             '<button type="button" class="apsis-btn apsis-btn--outline apsis-cookie-banner__btn apsis-cookie-reject">Reject optional</button>' +
             '<button type="button" class="apsis-btn apsis-btn--outline apsis-cookie-banner__btn apsis-cookie-settings">Cookie settings</button>' +
-            '</div>' +
-            '<div class="apsis-cookie-banner__links">' +
-            '<a href="/privacy.html" class="apsis-cookie-banner__privacy-link">Privacy Policy</a>' +
             '</div>' +
             '</div>' +
             '</div>';
@@ -180,10 +186,8 @@
     function createSettingsModal() {
         if (settingsModalEl) return settingsModalEl;
 
-        var overlayHtml =
-            '<div class="apsis-cookie-overlay" id="apsis-cookie-overlay" aria-hidden="true"></div>';
-
         var modalHtml =
+            '<div class="apsis-cookie-overlay" id="apsis-cookie-overlay" hidden>' +
             '<div class="apsis-cookie-modal" role="dialog" aria-modal="true" aria-label="Cookie settings">' +
             '<button type="button" class="apsis-cookie-modal__close" aria-label="Close settings">&times;</button>' +
             '<h2 class="apsis-cookie-modal__title">Cookie settings</h2>' +
@@ -218,11 +222,13 @@
             '<button type="button" class="apsis-btn apsis-btn--outline apsis-cookie-modal__btn-cancel">Cancel</button>' +
             '<button type="button" class="apsis-btn apsis-btn--primary apsis-cookie-modal__btn-save">Save preferences</button>' +
             '</div>' +
+            '</div>' +
             '</div>';
 
-        document.body.insertAdjacentHTML('beforeend', overlayHtml + modalHtml);
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
         settingsOverlayEl = document.getElementById('apsis-cookie-overlay');
-        settingsModalEl = document.querySelector('.apsis-cookie-modal');
+        settingsModalEl = settingsOverlayEl.querySelector('.apsis-cookie-modal');
+        wireSettings();
         return { overlay: settingsOverlayEl, modal: settingsModalEl };
     }
 
@@ -231,13 +237,11 @@
         var toggle = document.getElementById('apsis-cookie-analytics');
         if (toggle) toggle.checked = consent.analytics;
         settingsOverlayEl.hidden = false;
-        settingsModalEl.hidden = false;
         document.body.style.overflow = 'hidden';
     }
 
     function closeSettings() {
         if (settingsOverlayEl) settingsOverlayEl.hidden = true;
-        if (settingsModalEl) settingsModalEl.hidden = true;
         document.body.style.overflow = '';
     }
 
@@ -275,8 +279,8 @@
     }
 
     function wireSettings() {
-        // Reopen settings from the banner link is handled by wireBanner settings button.
-        // Footer link will call window.openCookieSettings (exposed below).
+        if (settingsWired) return;
+        settingsWired = true;
 
         var saveBtn = settingsModalEl.querySelector('.apsis-cookie-modal__btn-save');
         var cancelBtn = settingsModalEl.querySelector('.apsis-cookie-modal__btn-cancel');
@@ -289,6 +293,11 @@
             consent.timestamp = new Date().toISOString();
             saveConsent();
             closeSettings();
+
+            if (bannerEl) {
+                bannerEl.remove();
+                bannerEl = null;
+            }
 
             setGADisable(!consent.analytics);
 
@@ -311,15 +320,17 @@
         settingsOverlayEl.addEventListener('click', function (e) {
             if (e.target === settingsOverlayEl) closeSettings();
         });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && settingsOverlayEl && !settingsOverlayEl.hidden) {
+                closeSettings();
+            }
+        });
     }
 
     /* ── Expose public API for footer links ──────────────── */
 
     window.openCookieSettings = function () {
-        if (!settingsModalEl) {
-            createSettingsModal();
-            wireSettings();
-        }
         openSettings();
     };
 
@@ -330,7 +341,8 @@
             var hasSaved = loadConsent();
 
             if (!hasSaved || consent.version !== CONSENT_VERSION) {
-                // No valid consent yet – show banner after DOM ready
+                // No valid consent yet – keep GA4 disabled and show banner after DOM ready
+                setGADisable(true);
                 if (document.readyState === 'loading') {
                     document.addEventListener('DOMContentLoaded', function () {
                         wireBanner();
@@ -346,7 +358,9 @@
                 }
             }
         } catch (e) {
-            // Fail silently: cookie consent must not block page loading
+            if (window.console && typeof window.console.error === 'function') {
+                window.console.error('APSIS cookie consent initialisation failed:', e);
+            }
         }
     }
 

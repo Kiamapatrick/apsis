@@ -40,7 +40,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         }, { threshold: 0.12 });
-
         blocks.forEach(el => {
             if (el.getBoundingClientRect().top < window.innerHeight) return;
             el.classList.add('is-armed');
@@ -122,6 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify(data)
             });
+
             const result = await response.json();
 
             if (!result.success) throw new Error(result.message || 'Submission failed');
